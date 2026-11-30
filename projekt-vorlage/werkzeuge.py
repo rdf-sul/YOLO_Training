@@ -763,12 +763,122 @@ def _gedrehte_box_umschliessen(b: dict) -> tuple[float, float, float, float]:
     return min(xs) / W * 100, min(ys) / H * 100, (max(xs) - min(xs)) / W * 100, (max(ys) - min(ys)) / H * 100
 
 
-def labels_schreiben(annotationen: dict, klassen: list[str], umrechnen) -> Path:
+def umrechnen(box: dict) -> tuple[float, float, float, float]:
+    """
+    Label-Studio-Box → YOLO-Box.
+    Label Studio: linke obere Ecke (x, y) und width, height in PROZENT (0 … 100) der Bildgröße.
+    YOLO:         Mittelpunkt (x_mitte, y_mitte) und breite, hoehe als ANTEIL (0 … 1) der Bildgröße.
+    """
+    links = box["x"] / 100
+    oben = box["y"] / 100
+    breite = box["width"] / 100
+    hoehe = box["height"] / 100
+    return links + breite / 2, oben + hoehe / 2, breite, hoehe
+
+
+def beispiel_boxen(annotationen: dict, anzahl: int = 2) -> list[tuple[str, dict]]:
+    """Sucht gut sichtbare Beispiel-Boxen (nicht gedreht, nicht winzig) aus verschiedenen Bildern."""
+    kandidaten = []
+    for name in sorted(annotationen):
+        for b in annotationen[name]:
+            if abs(b.get("rotation", 0)) <= 0.5 and b["width"] >= 5 and b["height"] >= 5:
+                kandidaten.append((name, b))
+                break
+    if not kandidaten:
+        print("⚠️  Keine passende Box gefunden. Wurden schon Bilder gelabelt und exportiert (Abschnitt 4–6)?")
+        return []
+    schritt = max(1, len(kandidaten) // anzahl)
+    return kandidaten[::schritt][:anzahl]
+
+
+def box_erklaeren(name: str, box: dict, klassen: list[str], loesung: bool = True) -> None:
+    """
+    Zeigt EINE Box aus deinem Export zweimal: links so, wie Label Studio sie speichert (Ecke, Prozent),
+    rechts so, wie YOLO sie braucht (Mittelpunkt, Anteil). Mit loesung=False nur die linke Seite.
+    """
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Rectangle
+
+    pfad = bildindex().get(name)
+    if pfad is None:
+        print(f"⚠️  Bild {name} nicht gefunden.")
+        return
+    im = bild_oeffnen(pfad)
+    im.thumbnail((900, 900))
+    W, H = im.size
+    x, y, w, h = box["x"], box["y"], box["width"], box["height"]
+    xc, yc, bw, bh = umrechnen(box)
+    nr = klassen.index(box["klasse"]) if box["klasse"] in klassen else "?"
+
+    seiten = 2 if loesung else 1
+    fig, achsen = plt.subplots(1, seiten, figsize=(6.2 * seiten, 6.2 * H / W + 0.9), squeeze=False)
+    for i, ax in enumerate(achsen[0]):
+        ax.imshow(im)
+        ax.add_patch(Rectangle((x / 100 * W, y / 100 * H), w / 100 * W, h / 100 * H,
+                               fill=False, ec="#f59e0b", lw=2.5))
+        ax.set_xticks([])
+        ax.set_yticks([])
+        if i == 0:
+            ax.plot(x / 100 * W, y / 100 * H, "o", ms=11, mec="white", mew=2, color="#dc2626")
+            ax.annotate(f"Ecke (x, y)\n= ({x:.2f} %, {y:.2f} %)", (x / 100 * W, y / 100 * H),
+                        xytext=(8, -10), textcoords="offset points", ha="left", va="bottom", fontsize=10,
+                        color="white", bbox=dict(boxstyle="round", fc="#dc2626", ec="none"))
+            ax.set_title(f"Label Studio:  x={x:.2f}  y={y:.2f}  width={w:.2f}  height={h:.2f}  (Prozent)",
+                         fontsize=10)
+        else:
+            ax.plot(xc * W, yc * H, "o", ms=11, mec="white", mew=2, color="#2563eb")
+            ax.annotate(f"Mitte (x_mitte, y_mitte)\n= ({xc:.3f}, {yc:.3f})", (xc * W, yc * H),
+                        xytext=(10, 10), textcoords="offset points", ha="left", va="bottom", fontsize=10,
+                        color="white", bbox=dict(boxstyle="round", fc="#2563eb", ec="none"))
+            ax.set_title(f"YOLO:  x_mitte={xc:.3f}  y_mitte={yc:.3f}  breite={bw:.3f}  hoehe={bh:.3f}  (Anteil)",
+                         fontsize=10)
+    fig.suptitle(f"{name}  ·  Klasse „{box['klasse']}“ = Nummer {nr}", fontsize=11)
+    plt.tight_layout()
+    plt.show()
+
+    print(f"Label Studio speichert:  x = {x:.2f} %   y = {y:.2f} %   width = {w:.2f} %   height = {h:.2f} %")
+    if loesung:
+        print(f"YOLO-Zeile (gerundet):   {nr} {xc:.3f} {yc:.3f} {bw:.3f} {bh:.3f}")
+        print(f"   x_mitte = {x / 100:.4f} + {w / 100:.4f} / 2 = {xc:.4f}")
+        print(f"   y_mitte = {y / 100:.4f} + {h / 100:.4f} / 2 = {yc:.4f}")
+
+
+def umrechnung_pruefen(funktion) -> bool:
+    """Vergleicht DEINE Umrechnungsfunktion mit umrechnen() an mehreren Boxen. Meldet Fehler verständlich."""
+    tests = [{"x": 40, "y": 10, "width": 20, "height": 30}, {"x": 0, "y": 0, "width": 100, "height": 100},
+             {"x": 12.5, "y": 70, "width": 5, "height": 25}]
+    namen = ["x_mitte", "y_mitte", "breite", "hoehe"]
+    for t in tests:
+        try:
+            dein = funktion(dict(t))
+        except Exception as e:
+            print(f"❌ Deine Funktion bricht ab: {type(e).__name__}: {e}")
+            return False
+        if not isinstance(dein, (tuple, list)) or len(dein) != 4:
+            print("❌ Die Funktion muss vier Werte zurückgeben: x_mitte, y_mitte, breite, hoehe")
+            return False
+        for n, d, r in zip(namen, dein, umrechnen(t)):
+            if d is ... or d is None:
+                print(f"✏️  Bei {n} steht noch keine Rechnung. Ersetze die drei Punkte ... durch eine Formel.")
+                return False
+            if not isinstance(d, (int, float)) or abs(d - r) > 1e-9:
+                print(f"❌ {n} stimmt noch nicht. Testbox (Label Studio): {t}")
+                anzeige = f"{d:.4f}" if isinstance(d, (int, float)) else repr(d)
+                print(f"   deine Funktion: {n} = {anzeige}   richtig wäre: {r:.4f}")
+                if n in ("x_mitte", "y_mitte"):
+                    print("   Tipp: Mittelpunkt = linke (bzw. obere) Kante + HALBE Breite (bzw. Höhe), alles als Anteil.")
+                return False
+    print("✅ Deine Funktion rechnet richtig – genau wie die fertige Funktion wz.umrechnen().")
+    return True
+
+
+def labels_schreiben(annotationen: dict, klassen: list[str], funktion=None) -> Path:
     """
     Schreibt für jedes gelabelte Bild eine YOLO-Textdatei nach 4_datensatz/labels/.
-    `umrechnen` ist deine Funktion aus dem Notebook: Label-Studio-Box → (x_mitte, y_mitte, breite, hoehe).
+    `funktion` rechnet eine Label-Studio-Box um (Standard: umrechnen() aus dieser Datei).
     Der Ordner wird jedes Mal komplett neu erzeugt – die Exporte sind die „Quelle der Wahrheit“.
     """
+    funktion = funktion or umrechnen
     ziel = DATENSATZ / "labels"
     if ziel.exists():
         shutil.rmtree(ziel)
@@ -777,7 +887,7 @@ def labels_schreiben(annotationen: dict, klassen: list[str], umrechnen) -> Path:
         zeilen = []
         for b in boxen:
             x, y, w, h = _gedrehte_box_umschliessen(b)
-            xc, yc, bw, bh = umrechnen({"x": x, "y": y, "width": w, "height": h})
+            xc, yc, bw, bh = funktion({"x": x, "y": y, "width": w, "height": h})
             # auf das Bild begrenzen (Boxen dürfen nicht über den Rand ragen)
             x1, y1 = max(0.0, xc - bw / 2), max(0.0, yc - bh / 2)
             x2, y2 = min(1.0, xc + bw / 2), min(1.0, yc + bh / 2)

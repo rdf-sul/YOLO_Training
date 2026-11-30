@@ -98,7 +98,18 @@ P2 liest **alle** Exporte und meldet Probleme in einer Tabelle:
 
 ## 7 · Umrechnen ins YOLO-Format
 
-Label Studio speichert die **linke obere Ecke** in **Prozent**, YOLO braucht den **Mittelpunkt** als **Anteil**:
+Label Studio und YOLO speichern dieselbe Box **unterschiedlich**:
+
+| | Label Studio (JSON-Export) | YOLO (Textdatei) |
+|---|---|---|
+| Bezugspunkt | **linke obere Ecke** der Box | **Mittelpunkt** der Box |
+| Einheit | **Prozent** der Bildbreite bzw. -höhe (0 … 100) | **Anteil** der Bildbreite bzw. -höhe (0 … 1) |
+| Beispiel | `x=40  y=10  width=20  height=30` | `0.5 0.25 0.2 0.3` |
+
+![Dieselbe Box: links Eckpunkt in Label Studio, rechts Mittelpunkt in YOLO](../assets/img/projekt/p2_umrechnen.jpg){ loading=lazy .rahmen }
+<small>So zeigt P2 in Abschnitt 7.1 eine Box aus deinem eigenen Export: links der **Eckpunkt** (Label Studio), rechts der **Mittelpunkt** (YOLO).</small>
+
+Die Regel dahinter:
 
 $$
 x_\text{mitte} = \frac{x}{100} + \frac{1}{2}\cdot\frac{\text{width}}{100}
@@ -110,17 +121,26 @@ b = \frac{\text{width}}{100}
 h = \frac{\text{height}}{100}
 $$
 
-In P2 programmierst du diese Umrechnung als Funktion `umrechnen()`. Ein eingebauter Test meldet sofort, ob sie stimmt.
+In Worten: **Mittelpunkt = linke Kante + halbe Breite.** Breite und Höhe werden nur von Prozent in Anteile umgerechnet.
 
-??? success "Musterlösung für `umrechnen()` (erst selbst probieren!)"
+Im Notebook gehst du in drei Stufen vor. Die eigentliche Umrechnung aller Labels übernimmt die fertige Funktion
+`wz.umrechnen()`. P2 läuft also auf jeden Fall weiter.
+
+| Abschnitt | Was du tust | Für wen |
+|---|---|---|
+| **7.1 Ansehen** | eine echte Box aus deinem Export als Ecke und als Mittelpunkt vergleichen | alle |
+| **7.2 Selbst rechnen** ✏️ | eine zweite Box auf Papier umrechnen, dann mit der Auflösung vergleichen | alle |
+| **7.3 Programmieren** ✏️ | die Umrechnung als Funktion schreiben; `wz.umrechnung_pruefen()` sagt, was noch nicht stimmt | freiwillig, für Schnelle |
+
+??? success "Musterlösung für 7.3 (erst selbst probieren!)"
     ```python
-    def umrechnen(box):
-        x      = box["x"] / 100
-        y      = box["y"] / 100
+    def meine_umrechnung(box):
+        links  = box["x"] / 100
+        oben   = box["y"] / 100
         breite = box["width"] / 100
         hoehe  = box["height"] / 100
-        x_mitte = x + breite / 2
-        y_mitte = y + hoehe / 2
+        x_mitte = links + breite / 2
+        y_mitte = oben + hoehe / 2
         return x_mitte, y_mitte, breite, hoehe
     ```
 
