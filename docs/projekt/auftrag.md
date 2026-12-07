@@ -270,6 +270,24 @@ zu Station. Pro Gruppe gibt es ein Zeitfenster von **ca. 12 Minuten**:
 - [ ] **Portfolio** als PDF mit dem Programm im Anhang (Termin oben)
 - [ ] **Plakat** A3, farbig gedruckt, zum Marktplatz
 
+## So wird bewertet
+
+Jede Person bekommt eine **eigene Note**. Sie setzt sich aus Gruppen- und Einzelleistungen zusammen:
+
+| Teil | Wer? | Gewicht | Darauf kommt es an |
+|---|---|---|---|
+| **Portfolio** | Gruppe | 30 % | Steckbrief mit messbarem Erfolgskriterium, nachbaubares Drehbuch, Anforderungen 1–5 an den Datensatz erfüllt, Versions-Logbuch mit begründeter Hypothese und Schwelle, KI-Nutzung offengelegt, ehrliche Reflexion |
+| **Plakat & Vorstellung** | Plakat: Gruppe, Vorstellung: jede Person | 20 % | alle Bereiche vollständig, Kennzahlen stimmen mit dem Portfolio überein, Fehlerbeispiel erklärt, gut lesbar; fachlich richtig und verständlich vorgestellt |
+| **Prüfstation** | Gruppe | 20 % | Anforderungen 1–5 an das Programm erfüllt, Live-Prüfung mit vollständigem und unvollständigem Satz, Fehlerkennungen erklären können |
+| **Fachfragen** | jede Person | 30 % | richtige Antworten, begründet und mit **eurem eigenen Projekt** verknüpft |
+
+- Die **Testraum-Zahlen** selbst werden **nicht** benotet, denn die Bauteilsätze sind unterschiedlich schwer.
+  Es zählt, wie ihr mit den Kennzahlen **arbeitet** und euer Ergebnis **erklärt**.
+- Zeigt ihr statt eines eigenen Programms nur `yolo predict` oder `yolo solutions`, gibt es für die
+  **Programm-Anforderungen keine Punkte**. Abzug gibt es auch, wenn niemand den Code erklären kann.
+- Hat eine Person deutlich weniger beigetragen (Portfolio Teil 7, Kontrollpunkte), kann ihre Note bei den
+  Gruppenteilen niedriger ausfallen.
+
 ## Darauf solltet ihr antworten können
 
 Bei den Fachfragen kann **jede Person** zu **jedem Teil** des Projekts gefragt werden, nicht nur zu ihrer Rolle.
