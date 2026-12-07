@@ -175,6 +175,11 @@ Danach gemeinsam überlegen: *„Was müssten wir für Runde 2 ändern?“* Ein 
 
 Jetzt arbeiten **Gruppen mit 3–4 Personen** an einer eigenen Idee. Du wechselst von der Vorführrolle in die **Beratung**.
 
+!!! tip "Fertiger Auftrag mit Bauteilsätzen, Testraum und Marktplatz"
+    Statt einer freien Idee kannst du den Gruppen den [Projektauftrag: KI-Prüfstation](projekt/auftrag.md) geben
+    (**5 · Projekt › Projektauftrag**). Was du dafür vorbereitest, steht unten unter
+    [Projektauftrag vorbereiten](#projektauftrag-ki-prufstation-vorbereiten).
+
 ### Start (1 UE)
 
 | Schritt | Was passiert | 📍 Wo? |
@@ -225,6 +230,81 @@ Fotografieren und Labeln laufen zum Teil als **Hausaufgabe**. Plane das bei der 
 | Keine GPU in Colab | Kontingent aufgebraucht | **5 · Projekt** › P3 › [Keine GPU verfügbar?](projekt/p3-training.md#keine-gpu-verfugbar) |
 | Installation oder Label Studio klemmt | – | **Start** › Software einrichten › [Wenn etwas nicht klappt](software-einrichten.md#wenn-etwas-nicht-klappt) |
 | Gruppenmitglied hat Exporte vergessen | Arbeitsteilung unklar | **5 · Projekt** › Eigenes Projekt › [Wer macht was?](projekt/index.md#wer-macht-was-auf-welchem-laptop) |
+
+## Projektauftrag „KI-Prüfstation“ vorbereiten
+
+!!! info "📍 Reiter 5 · Projekt › Projektauftrag"
+    Den Auftrag für die Gruppen findest du unter [Projektauftrag](projekt/auftrag.md). Dort trägst du nur die Termine ein.
+
+### 1 · Bauteilsätze packen (vor Projektbeginn)
+
+- Pro Gruppe eine Kiste mit **einem** Satz. Die Tabelle im Auftrag ist ein Vorschlag, passe sie an deinen Bestand an.
+- **Klassenliste mit Reihenfolge festlegen** und auf die Kiste kleben. Die Gruppen übernehmen sie genau so in den
+  Steckbrief. Nur dann passt ihr Modell zu deinen Testraum-Labels.
+- Pro Klasse **6–10 Teile** in die Kiste, damit auf einem Foto mehrere Objekte liegen. Dazu ein paar **Störobjekte**
+  (Kabelreste, Schrauben).
+- Zwei Gruppen dürfen denselben Satz bekommen. Dann lassen sich die Ergebnisse direkt vergleichen.
+
+### 2 · Testraum-Fotos aufnehmen und labeln (bis zur Modellabgabe)
+
+1. Pro Bauteilsatz im **Testraum** **40–60 Fotos** mit der Webcam aufnehmen, die später an der Prüfstation steht.
+   Anordnungen mischen: vollständige und unvollständige Sätze, Teile gedreht, überlappend, mit Störobjekten.
+   Die Gruppen sehen diese Fotos **nicht**.
+2. Für jeden Satz einen eigenen Projektordner aus der Vorlage anlegen, z. B. `C:\YOLO\testraum_A\`, und wie ein
+   Schüler vorgehen: P1 mit **genau der Klassenliste des Satzes**, dann P2 (labeln in Label Studio, Datensatz bauen).
+   Rechne mit **30–45 min** pro Satz.
+
+### 3 · Abgegebene Modelle auswerten
+
+Lege die Modelle der Gruppen mit diesem Satz in den Unterordner `abgaben\` des Testraum-Projekts, z. B.
+`C:\YOLO\testraum_A\abgaben\gruppe_mueller.pt`. Speichere das folgende Skript als `testraum_auswerten.py` im
+Projektordner und starte es im Terminal mit `uv run python testraum_auswerten.py`:
+
+```python
+# Testraum-Auswertung: alle abgegebenen Modelle auf den verdeckten Testraum-Fotos messen
+from pathlib import Path
+import pandas as pd
+import yaml
+from ultralytics import YOLO
+
+TESTSATZ = Path("4_datensatz/datensatz_v1")   # von P2 aus den Testraum-Fotos gebaut
+ABGABEN = Path("abgaben")                     # hier liegen die Modelle der Gruppen, z. B. gruppe_a.pt
+
+info = yaml.safe_load((TESTSATZ / "data.yaml").read_text(encoding="utf-8"))
+namen = list(info["names"].values()) if isinstance(info["names"], dict) else list(info["names"])
+teile = [f"images/{t}" for t in ("train", "val", "test") if (TESTSATZ / "images" / t).is_dir()]
+Path("testraum.yaml").write_text(yaml.safe_dump(
+    {"path": str(TESTSATZ.resolve()), "train": teile[0], "val": teile, "names": dict(enumerate(namen))},
+    allow_unicode=True), encoding="utf-8")       # alle Testraum-Fotos zählen als Test
+
+zeilen = []
+for pt in sorted(ABGABEN.glob("*.pt")):
+    modell = YOLO(str(pt))
+    if list(modell.names.values()) != namen:
+        print(f"⚠️ {pt.name}: Klassen {list(modell.names.values())} passen nicht zu {namen} – übersprungen")
+        continue
+    m = modell.val(data="testraum.yaml", split="val", plots=False, verbose=False).box
+    f1 = 2 * m.mp * m.mr / (m.mp + m.mr) if m.mp + m.mr else 0.0
+    zeile = {"Gruppe": pt.stem, "Precision": m.mp, "Recall": m.mr, "F1": f1, "mAP50": m.map50, "mAP50-95": m.map}
+    for i, k in enumerate(m.ap_class_index):
+        zeile[f"mAP50 {namen[int(k)]}"] = m.ap50[i]
+    zeilen.append(zeile)
+
+tabelle = pd.DataFrame(zeilen).set_index("Gruppe").round(2)
+print(tabelle.to_string())
+tabelle.to_csv("testraum_ergebnisse.csv", sep=";", decimal=",", encoding="utf-8-sig")
+print("💾 gespeichert: testraum_ergebnisse.csv")
+```
+
+Das Skript nimmt **alle** Testraum-Fotos (egal, wie P2 sie aufgeteilt hat) und schreibt eine Tabelle pro Gruppe nach
+`testraum_ergebnisse.csv`, die sich in Excel öffnen lässt. Passt die Klassenliste eines Modells nicht, wird es mit einer
+Meldung übersprungen. Dann hat die Gruppe den Steckbrief anders ausgefüllt als vorgegeben.
+
+!!! note "Precision und Recall in der Tabelle"
+    Sie gelten beim Schwellenwert mit dem besten F1-Wert, so wie in P3. Ob die **selbst gewählte** Schwelle der Gruppe
+    gut ist, siehst du live an der Prüfstation auf dem Marktplatz.
+
+Gib den Gruppen ihre Zeile **vor** dem Marktplatz. Dort sollen sie den Unterschied zu ihren val-Werten erklären.
 
 ## Bewertungsvorschlag
 
