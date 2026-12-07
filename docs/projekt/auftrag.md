@@ -6,7 +6,9 @@
     - **Ihr macht alles selbst:** fotografieren mit mehreren Kameras, mehrere hundert Bilder labeln, trainieren,
       mit Kennzahlen gezielt verbessern.
     - **Die Prüfung:** Euer Modell wird in einem **anderen Raum mit anderem Licht** getestet, mit Fotos, die ihr nie gesehen habt.
-    - **Am Ende:** Ihr stellt euer Projekt auf dem **Marktplatz** vor und beantwortet Fachfragen.
+    - **Eure Lösung:** ein eigenes Prüfprogramm, das die Stückliste kontrolliert. KI-Hilfe beim Programmieren ist erlaubt.
+    - **Am Ende:** Ihr gebt ein **Portfolio** ab und stellt euer Projekt mit einem **A3-Plakat** auf dem **Marktplatz**
+      den Lehrkräften vor. Jede Person beantwortet Fachfragen.
 
 [:material-file-word: Auftrag als Word-Datei (zum Anpassen und Drucken)](../assets/dateien/projektauftrag-ki-pruefstation.docx){ .md-button }
 
@@ -52,18 +54,20 @@ um (pro Person ≈ 100 gelabelte Bilder).
 | 5 | **Leerbilder** | 5–10 % Fotos nur mit Störobjekten oder leerem Untergrund |
 | 6 | **Drehbuch zur Bilderstellung** | schriftlich, siehe [unten](#das-drehbuch-zur-bilderstellung) |
 | 7 | **Training und Verbesserung** | Modell v1 und **mindestens ein** gezieltes Nachtraining (v2) mit Hypothese |
-| 8 | **Kennzahlen** | Precision, Recall, F1, mAP50 und mAP50-95 pro Version und pro Klasse, mit begründeter Confidence-Schwelle |
-| 9 | **Lösung** | Live-Vorführung der Prüfstation mit Webcam, siehe [unten](#eure-losung-die-prufstation) |
-| 10 | **Marktplatz** | Station mit Vorführung, Plakat und Unterlagen |
+| 8 | **Kennzahlen** | Precision, Recall, F1, mAP50 und mAP50-95 für jede Version, schwächste Klasse, begründete Confidence-Schwelle |
+| 9 | **Prüfstation** | eigenes Python-Programm mit Stücklisten-Prüfung, siehe [unten](#eure-losung-die-prufstation) |
+| 10 | **Plakat** | A3 farbig, zeigt die Leistung des Modells, siehe [unten](#das-plakat) |
+| 11 | **Portfolio** | nach Vorlage, als PDF, siehe [unten](#das-portfolio) |
 
 **Werkzeuge:** die Projektvorlage mit P1, P2 und P3, **Label Studio** zum Labeln und **Google Colab** zum Training.
 Andere Labelwerkzeuge (z. B. Online-Dienste) sind nicht erlaubt, denn eure Fotos bleiben auf euren Laptops.
+Für das Programm der Prüfstation dürft ihr einen **KI-Assistenten** nutzen.
 
 ## Das Drehbuch zur Bilderstellung
 
 Das Drehbuch ist eine **schriftliche Anleitung**, mit der eine fremde Gruppe euren Datensatz in gleicher Qualität
-**nachbauen** könnte. Ihr schreibt es zu Beginn als Entwurf, verbessert es während der Arbeit und zeigt es auf dem
-Marktplatz vor. Umfang: 1–2 Seiten.
+**nachbauen** könnte. Ihr schreibt es zu Beginn als Entwurf, verbessert es während der Arbeit und gebt es als Teil 2
+des [Portfolios](#das-portfolio) ab. Umfang: 1–2 Seiten.
 
 Es enthält:
 
@@ -99,12 +103,9 @@ Ihr verbessert euer Modell **nicht nach Gefühl**, sondern mit Kennzahlen. Grund
 7. **Confidence-Schwelle wählen:** aus der F1-Kurve. Begründet, ob für eure Prüfstation Precision oder Recall
    wichtiger ist. (Was ist schlimmer: ein Teil wird übersehen, oder ein Teil wird gezählt, das nicht da ist?)
 
-**Versions-Logbuch** (Vorlage: [Nachtraining](nachtraining.md#dokumentation-das-versions-logbuch)), mindestens so:
-
-| Version | Was wurde geändert? | Hypothese | Precision | Recall | F1 | mAP50 | mAP50-95 | schwächste Klasse |
-|---|---|---|---|---|---|---|---|---|
-| v1 | erster Datensatz, 300 Bilder | – | | | | | | |
-| v2 | | | | | | | | |
+Jede Version tragt ihr ins **Versions-Logbuch** ein: was geändert wurde, die Hypothese und die Kennzahlen
+Precision, Recall, F1, mAP50, mAP50-95 und die schwächste Klasse. Die Tabellen dafür stehen in der
+[Portfolio-Vorlage](#das-portfolio) (Teil 4). Hintergrund: [Nachtraining](nachtraining.md#dokumentation-das-versions-logbuch).
 
 F1 berechnet ihr aus Precision und Recall: **F1 = 2 · P · R / (P + R)**.
 
@@ -125,22 +126,29 @@ Sie werden genau **einmal** benutzt: mit dem Modell, das ihr abgebt.
 
 ## Eure Lösung: die Prüfstation
 
-Zeigt auf dem Marktplatz **live**, wie eure Prüfstation arbeitet: Teile auf den Tisch, Webcam an, Ergebnis ablesen.
+Die Prüfstation ist ein **eigenes Python-Programm**. Es ist **Pflicht** für alle Gruppen.
+Ihr dürft es mit einem **KI-Assistenten** (z. B. ChatGPT, Copilot, Claude) schreiben. Dann gilt aber:
+Ihr müsst **jede Zeile erklären können**, und ihr legt im Portfolio offen, wie ihr die KI genutzt habt.
 
-**Grundstufe (Pflicht):** Erkennen und Zählen mit den fertigen Befehlen aus P3. Im Projektordner:
+!!! warning "Nur die fertigen Befehle reichen nicht"
+    `yolo predict … show=True` oder `yolo solutions count …` zeigen nur Boxen an. Sie prüfen keine Stückliste.
+    Eine Vorführung nur mit diesen Befehlen gibt **Abzug**. Zum Ausprobieren eures Modells sind sie aber gut.
 
-```powershell
-uv run yolo predict model=gruppe_name.pt source=0 show=True conf=0.45
-```
-```powershell
-uv run yolo solutions count model=gruppe_name.pt source=0 show=True
-```
+**Das muss euer Programm können:**
 
-Dazu gehört ein kurzes **Einsatzkonzept** (½ Seite): Wo steht die Kamera, in welcher Höhe? Welche Beleuchtung?
-Welche Schwelle, und warum? Wo sind die Grenzen eures Modells (z. B. überlappende Teile)?
+| Nr. | Anforderung |
+|---|---|
+| 1 | läuft **live** mit der Webcam und zeigt das Kamerabild mit den erkannten Boxen |
+| 2 | vergleicht die erkannten Teile mit eurer **Stückliste** und zeigt **im Bild** an: vollständig oder nicht, und **welche Teile fehlen oder zu viel sind** |
+| 3 | arbeitet mit **eurer Confidence-Schwelle** aus der F1-Kurve |
+| 4 | speichert auf **Tastendruck** eine Prüfung: Foto mit Boxen und eine Zeile mit Uhrzeit und Ergebnis in einer **Protokoll-Datei** (CSV) |
+| 5 | lässt sich mit einer Taste **beenden** und meldet verständlich, wenn die Kamera nicht startet |
 
-**Aufbaustufe (freiwillig):** Ein Programm vergleicht das Ergebnis mit der **Stückliste**. Speichert es als
-`pruefstation.py` im Projektordner, passt die drei Zeilen oben an und startet es mit `uv run python pruefstation.py`:
+Speichert das Programm als `pruefstation.py` im Projektordner und startet es dort mit `uv run python pruefstation.py`.
+Alle nötigen Pakete (Ultralytics, OpenCV) sind durch die Vorlage schon installiert.
+
+**Startpunkt:** Dieses kurze Programm macht **ein** Foto und prüft es gegen die Stückliste. Es erfüllt die Anforderungen
+noch **nicht**. Baut es aus, allein oder mit KI-Hilfe:
 
 ```python
 from collections import Counter
@@ -168,8 +176,14 @@ print("Bausatz vollständig!" if vollstaendig else "Bausatz NICHT vollständig."
 cv2.imwrite("bausatz_check.jpg", ergebnis.plot())  # Foto mit Boxen
 ```
 
-Ideen für mehr: Prüfung per Tastendruck wiederholen, fehlende Teile im Bild anzeigen, Ergebnis mit Uhrzeit in eine
-Datei schreiben.
+!!! tip "Tipps für die Arbeit mit einem KI-Assistenten"
+    - Gebt der KI den Startpunkt und die Tabelle mit den Anforderungen und lasst **eine Anforderung nach der anderen** einbauen.
+    - Testet nach jedem Schritt. Fehlermeldungen kopiert ihr zurück an die KI.
+    - Bittet die KI, euch **unklare Zeilen zu erklären**. Auf dem Marktplatz fragt die Lehrkraft danach.
+    - `cv2.putText` kann keine Umlaute. Schreibt im Bild `ae`, `oe`, `ue`.
+
+Zum Programm gehört ein kurzes **Einsatzkonzept** (½ Seite im Portfolio): Wo steht die Kamera, in welcher Höhe?
+Welche Beleuchtung? Welche Schwelle, und warum? Wo sind die Grenzen eurer Prüfstation (z. B. überlappende Teile)?
 
 ## Ablauf und Meilensteine
 
@@ -179,48 +193,87 @@ An jedem **Kontrollpunkt** zeigt ihr der Lehrkraft kurz euren Stand.
 | Phase | Zeit | Was ihr tut | Notebook | Kontrollpunkt |
 |---|---|---|---|---|
 | 1 · Planen | 0,75 h | Bauteilsatz ansehen, Rollen verteilen, Steckbrief mit Erfolgskriterium, Drehbuch-Entwurf (Aufnahmeplan, Label-Regeln) | P1, 1–3 | **K1:** Steckbrief und Drehbuch-Entwurf freigegeben |
-| 2 · Fotografieren | 1,5 h | Fotos nach Aufnahmeplan mit 2 Kameras, importieren, sichten, aussortieren | P1, 4–8 | **K2:** Bilanz: Fotos pro Kamera, Untergrund, Licht |
-| 3 · Labeln | 2 h | Pakete verteilen, labeln in Label Studio, exportieren, prüfen, Datensatz v1 bauen | P2 | **K3:** Statistik: Objekte pro Klasse, Ausschnitte geprüft |
-| 4 · Training v1 | 1 h | trainieren, auswerten, schwächste Stelle finden, Hypothese | P3 | **K4:** Logbuch v1 und Hypothese |
-| 5 · Verbessern | 1,5 h | gezielt Fotos oder Labels ergänzen, Datensatz v2, Nachtraining, fairer Vergleich, Schwelle wählen | P1 → P2 → P3 | **K5:** Logbuch v2, Modell abgegeben |
-| 6 · Abschluss | 1,25 h | Prüfstation aufbauen und testen, Drehbuch fertigstellen, Plakat, Marktplatz vorbereiten | – | **K6:** Station steht |
+| 2 · Fotografieren | 1,25 h | Fotos nach Aufnahmeplan mit 2 Kameras, importieren, sichten, aussortieren | P1, 4–8 | **K2:** Bilanz: Fotos pro Kamera, Untergrund, Licht |
+| 3 · Labeln | 1,75 h | Pakete verteilen, labeln in Label Studio, exportieren, prüfen, Datensatz v1 bauen | P2 | **K3:** Statistik: Objekte pro Klasse, Ausschnitte geprüft |
+| 4 · Training v1 | 0,75 h | trainieren, auswerten, schwächste Stelle finden, Hypothese | P3 | **K4:** Logbuch v1 und Hypothese |
+| 5 · Verbessern | 1,25 h | gezielt Fotos oder Labels ergänzen, Datensatz v2, Nachtraining, fairer Vergleich, Schwelle wählen | P1 → P2 → P3 | **K5:** Logbuch v2, Modell abgegeben |
+| 6 · Prüfstation | 1 h | Programm schreiben und testen (parallel zu Phase 5 möglich) | – | **K6:** Programm erfüllt die Anforderungen 1–5 |
+| 7 · Abschluss | 1,25 h | Plakat gestalten und drucken, Portfolio fertigstellen, Vorstellung üben | – | **K7:** Plakat gedruckt, Portfolio abgegeben |
+
+!!! tip "Arbeit aufteilen"
+    Während die Rolle **Training** in Colab trainiert, kann jemand anderes schon das Programm schreiben.
+    Zum Testen reicht dafür das Modell v1.
 
 **Termine** (trägt die Lehrkraft ein):
 
 | | Datum |
 |---|---|
 | Abgabe des Modells (`gruppe_<name>.pt` und Schwelle) | ………………… |
+| Abgabe des Portfolios (PDF) | ………………… |
 | Marktplatz | ………………… |
+
+Die Reihenfolge ist wichtig: Nach der **Modellabgabe** bekommt ihr euer **Testraum-Ergebnis**. Erst damit könnt ihr
+Plakat und Portfolio fertigstellen.
 
 Wie ihr die Arbeit auf mehrere Laptops verteilt: [Eigenes Projekt › Wer macht was?](index.md#wer-macht-was-auf-welchem-laptop).
 Rollen: [Eigenes Projekt › Rollen](index.md#rollen).
 
+## Das Plakat
+
+Das Plakat ist **A3 im Querformat, farbig gedruckt**. Es zeigt auf einen Blick, **wie gut euer Modell ist** und woran
+man das erkennt. Gestaltet es am Laptop (z. B. PowerPoint mit Foliengröße A3) und druckt es aus.
+
+| Bereich | Inhalt |
+|---|---|
+| **Kopf** | Projekttitel, Gruppe, Namen, Bauteilsatz |
+| **Aufgabe** | 1–2 Sätze: Was prüft eure Station? Stückliste |
+| **Datensatz** | Zahlen (Bilder, Objekte pro Klasse, Kameras, Untergründe, Licht) und 3–4 kleine Beispielfotos |
+| **So gut ist unser Modell** | Tabelle v1 · v2 · Testraum mit Precision, Recall, F1, mAP50, mAP50-95. Dazu **ein** Diagramm aus P3: Confusion Matrix **oder** F1-Kurve |
+| **Erkennung im Bild** | 2 Fotos mit Boxen: eine gelungene Prüfung und ein **typischer Fehler** aus der Fehleranalyse, jeweils mit Erklärung |
+| **Erkenntnis** | Was hat am meisten gebracht? Warum ist das Ergebnis im Testraum so, wie es ist? |
+
+!!! tip "Gut lesbar"
+    Schrift mindestens 14 pt, Überschriften größer. Lieber wenige große Bilder als viele kleine. Jede Zahl und jedes
+    Diagramm braucht eine kurze Unterschrift: Was soll man daran sehen?
+
+## Das Portfolio
+
+Das Portfolio dokumentiert euer Projekt **kurz und vollständig**. Die Lehrkraft legt es zu den Prüfungsunterlagen.
+Nehmt die **Word-Vorlage**, füllt sie aus und gebt sie als **PDF** ab, Dateiname `portfolio_gruppe_<name>.pdf`.
+
+[:material-file-word: Portfolio-Vorlage (Word)](../assets/dateien/portfolio-vorlage-ki-pruefstation.docx){ .md-button .md-button--primary }
+
+| Teil | Inhalt | Umfang |
+|---|---|---|
+| Deckblatt | Gruppe, Namen, Rollen, Bauteilsatz. Das **Notenfeld** bleibt frei, es füllt die Lehrkraft aus | 1 Seite |
+| 1 · Steckbrief | Ziel, Klassen mit Definition, Erfolgskriterium | ½ Seite |
+| 2 · Drehbuch zur Bilderstellung | siehe [oben](#das-drehbuch-zur-bilderstellung) | 1–2 Seiten |
+| 3 · Datensatz | Zahlen und Aufteilung train/val/test aus P2 | ¼ Seite |
+| 4 · Versions-Logbuch | Tabelle mit Kennzahlen, Hypothesen und Ergebnis jeder Version | ½ Seite |
+| 5 · Prüfstation | Einsatzkonzept, Beschreibung des Programms, **Nutzung von KI** (welches Werkzeug, wofür) | 1 Seite |
+| 6 · Testraum und Reflexion | Ergebnis im Testraum, Vergleich mit val, Erfolgskriterium erreicht? Was würdet ihr verbessern? | ½ Seite |
+| 7 · Wer hat was gemacht? | Beitrag jeder Person | ¼ Seite |
+| Anhang | Programmcode `pruefstation.py` | – |
+
 ## Der Marktplatz
 
-Jede Gruppe baut eine **Station** auf. Die Hälfte der Gruppe präsentiert, die andere Hälfte besucht andere Stationen,
-dann wird gewechselt. Eine Vorstellung dauert **ca. 8 Minuten**, danach stellen Besucher und Lehrkraft Fragen.
+Jede Gruppe baut eine **Station** auf: Plakat an der Wand, Prüfstation auf dem Tisch. **Lehrkräfte** gehen von Station
+zu Station. Pro Gruppe gibt es ein Zeitfenster von **ca. 12 Minuten**:
 
-An eurer Station gibt es:
-
-- [ ] die **Prüfstation live**: Besucher legen Teile hin, euer Modell prüft
-- [ ] ein **Plakat** (A3 oder Bildschirm) mit Ziel, Datensatz (Zahlen, Beispielfotos), Versions-Logbuch, Ergebnis im
-      Testraum im Vergleich zu val, wichtigster Erkenntnis
-- [ ] das **Drehbuch zur Bilderstellung** zum Durchblättern
-- [ ] Bilder aus P3: **Confusion Matrix**, **F1-Kurve**, ein typischer **Fehler** aus der Fehleranalyse
+1. **Vorstellung (ca. 5 min):** Ihr erklärt am Plakat Aufgabe, Datensatz und Ergebnisse. **Alle** aus der Gruppe sprechen.
+2. **Live-Prüfung (ca. 2 min):** Die Lehrkraft legt Teile hin, auch einen unvollständigen Satz. Euer Programm prüft.
+3. **Fachfragen (ca. 5 min):** Jede Person beantwortet **ein bis zwei Fragen**. Die Lehrkraft bestimmt, wer antwortet.
 
 ## Abgabe
 
 - [ ] **Modell** `gruppe_<name>.pt` mit Confidence-Schwelle (Termin oben)
-- [ ] **Steckbrief** (`projekt.yaml`) mit Erfolgskriterium
-- [ ] **Drehbuch zur Bilderstellung**
-- [ ] **Versions-Logbuch** v1, v2 (… ) mit Kennzahlen und Hypothesen
-- [ ] **Einsatzkonzept** der Prüfstation
-- [ ] **Reflexion** (½ Seite): Erfolgskriterium erreicht? Warum ist das Modell im Testraum besser oder schlechter?
-      Was würdet ihr mit mehr Zeit verbessern?
+- [ ] **Portfolio** als PDF mit dem Programm im Anhang (Termin oben)
+- [ ] **Plakat** A3, farbig gedruckt, zum Marktplatz
 
 ## Darauf solltet ihr antworten können
 
-Auf dem Marktplatz bekommt **jedes Gruppenmitglied** Fachfragen zu eurem Projekt. Bereitet euch auf diese Themen vor:
+Bei den Fachfragen kann **jede Person** zu **jedem Teil** des Projekts gefragt werden, nicht nur zu ihrer Rolle.
+Bereitet euch auf diese Themen vor:
 
 - Was bedeuten **Precision**, **Recall** und **F1** bei eurer Prüfstation? Gebt jeweils ein Beispiel mit euren Bauteilen.
 - Was ist der Unterschied zwischen **mAP50** und **mAP50-95**? Was hat das mit **IoU** zu tun?
@@ -230,3 +283,4 @@ Auf dem Marktplatz bekommt **jedes Gruppenmitglied** Fachfragen zu eurem Projekt
 - Woran erkennt man **Overfitting** in den Lernkurven?
 - Warum ist euer Modell im **Testraum** anders als auf val? Was hättet ihr beim Fotografieren anders machen können?
 - Welche **Hypothese** hattet ihr beim Nachtraining, und hat sie sich bestätigt?
+- Wie funktioniert euer **Programm**? Was passiert in einer bestimmten Zeile?

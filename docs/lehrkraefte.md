@@ -306,6 +306,20 @@ Meldung übersprungen. Dann hat die Gruppe den Steckbrief anders ausgefüllt als
 
 Gib den Gruppen ihre Zeile **vor** dem Marktplatz. Dort sollen sie den Unterschied zu ihren val-Werten erklären.
 
+### 4 · Marktplatz organisieren
+
+- **Reihenfolge der Termine:** Modellabgabe → Testraum-Auswertung → Ergebnisse an die Gruppen → Portfolio (PDF) und
+  A3-Plakat → Marktplatz. Plane zwischen Modellabgabe und Portfolio-Abgabe einige Tage ein.
+- **Zeitbedarf:** ca. **12 min pro Gruppe** (5 min Vorstellung, 2 min Live-Prüfung, 5 min Fachfragen).
+  Bei 6 Gruppen sind das rund 75 min pro Lehrkraft bzw. Lehrkräfte-Team. Mit zwei Teams halbiert sich die Zeit.
+- **Live-Prüfung:** Lege selbst Teile hin, mindestens einmal einen **unvollständigen** Satz und ein Störobjekt.
+  Achte darauf, ob die Gruppe ein **eigenes Programm** mit Stücklisten-Prüfung zeigt. Nur `yolo predict` oder
+  `yolo solutions` bedeutet laut Auftrag **Abzug**.
+- **Fachfragen:** Jede Person bekommt ein bis zwei Fragen. **Du** wählst, wer antwortet. Am besten eine Frage zum eigenen
+  Projekt (Plakat, Programm) und eine Verständnisfrage. Die Themen kennen die Gruppen aus dem Auftrag.
+- **Notenfeld:** Auf dem Deckblatt des Portfolios trägst du pro Person die Teilnoten ein: Portfolio, Plakat &
+  Vorstellung, Prüfstation (für die Gruppe) und Fachfragen (einzeln).
+
 ## Bewertungsvorschlag
 
 | Bereich | Anteil | Woran erkennbar |
