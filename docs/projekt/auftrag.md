@@ -310,8 +310,6 @@ Die Note setzt sich aus vier Teilen zusammen. Sie gilt für die **ganze Gruppe**
 | **Prüfstation** | Marktplatz | 20 % | S1–S5 erfüllt, Live-Prüfung mit vollständigem und unvollständigem Satz, falsche Erkennungen erklären können |
 | **Fachfragen** | Marktplatz | 30 % | richtige Antworten, begründet und mit **eurem eigenen Projekt** verknüpft |
 
-- Die **Höhe** eurer Kennzahlen wird **nicht** direkt benotet, denn die Bauteilsätze sind unterschiedlich schwer.
-  Es zählt, wie ihr mit den Kennzahlen **arbeitet** und euer Ergebnis **erklärt**.
 - Zeigt ihr statt eines eigenen Programms nur `yolo predict` oder `yolo solutions`, gibt es für
   **S1–S5 keine Punkte**. Abzug gibt es auch, wenn niemand den Code erklären kann.
 - Kommt die Abgabe zu spät oder unvollständig, gibt es Abzug beim Portfolio.
