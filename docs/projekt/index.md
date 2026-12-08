@@ -110,6 +110,10 @@ Die Vorlage enthält die drei Notebooks, die Hilfsdatei `werkzeuge.py` und eine 
 
 ## Wann ist das Projekt fertig?
 
+!!! info "Projektauftrag „KI-Prüfstation“"
+    Dort ersetzt der [Testraum](auftrag.md#der-testraum) den Abschlusstest. Erfolgskriterium und Zahl der
+    Nachtrainings stehen im Auftrag.
+
 Lege **vorher** im Steckbrief (P1) ein **Erfolgskriterium** fest, z. B.:
 
 > „Jede Klasse erreicht auf val mAP50 ≥ 0,8, **und** im Webcam-Test am Laborplatz werden 9 von 10 Objekten richtig erkannt.“
@@ -154,6 +158,12 @@ Ein Laptop ist die **Zentrale**: der Laptop der Projektleitung. Dort liegen der 
 In einer **2er-Gruppe** übernimmt eine Person Projektleitung und Qualität, die andere Fotografie und Training.
 
 ## Was du am Ende abgibst
+
+!!! warning "Ihr bearbeitet den Projektauftrag „KI-Prüfstation“?"
+    Dann gilt **nur** die Tabelle im Auftrag unter [Abgaben und Termine](auftrag.md#abgaben-und-termine):
+    Modell, Portfolio und Plakat. Die Liste unten gilt **nicht** für euch.
+
+Bei einem **freien Projekt** mit eigener Idee legst du am Ende Folgendes vor:
 
 - [ ] **Steckbrief** (`projekt.yaml`): Ziel, Klassen, Definitionen, Einsatzort, Erfolgskriterium
 - [ ] **Datensatz-Statistik** aus P2: Objekte pro Klasse, Aufteilung train/val/test

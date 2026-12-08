@@ -173,7 +173,7 @@ Danach gemeinsam überlegen: *„Was müssten wir für Runde 2 ändern?“* Ein 
     findest du: Projektvorlage einrichten, Projektideen, Wann ist das Projekt fertig?, Arbeiten in der Gruppe, Rollen,
     Was du am Ende abgibst.
 
-Jetzt arbeiten **Gruppen mit 3–4 Personen** an einer eigenen Idee. Du wechselst von der Vorführrolle in die **Beratung**.
+Jetzt arbeiten **Gruppen mit 2–4 Personen** an einer eigenen Idee. Du wechselst von der Vorführrolle in die **Beratung**.
 
 !!! tip "Fertiger Auftrag mit Bauteilsätzen, Testraum und Marktplatz"
     Statt einer freien Idee kannst du den Gruppen den [Projektauftrag: KI-Prüfstation](projekt/auftrag.md) geben
@@ -234,7 +234,7 @@ Fotografieren und Labeln laufen zum Teil als **Hausaufgabe**. Plane das bei der 
 ## Projektauftrag „KI-Prüfstation“ vorbereiten
 
 !!! info "📍 Reiter 5 · Projekt › Projektauftrag"
-    Den Auftrag für die Gruppen findest du unter [Projektauftrag](projekt/auftrag.md). Dort trägst du nur die Termine ein.
+    Den Auftrag für die Gruppen findest du unter [Projektauftrag](projekt/auftrag.md). In der Word-Fassung des Auftrags trägst du nur Ort und Termine der Abgaben ein.
 
 ### 1 · Bauteilsätze packen (vor Projektbeginn)
 
@@ -268,7 +268,7 @@ import yaml
 from ultralytics import YOLO
 
 TESTSATZ = Path("4_datensatz/datensatz_v1")   # von P2 aus den Testraum-Fotos gebaut
-ABGABEN = Path("abgaben")                     # hier liegen die Modelle der Gruppen, z. B. gruppe_a.pt
+ABGABEN = Path("abgaben")                     # hier liegen die Modelle der Gruppen, z. B. gruppe_mueller.pt
 
 info = yaml.safe_load((TESTSATZ / "data.yaml").read_text(encoding="utf-8"))
 namen = list(info["names"].values()) if isinstance(info["names"], dict) else list(info["names"])
@@ -304,23 +304,30 @@ Meldung übersprungen. Dann hat die Gruppe den Steckbrief anders ausgefüllt als
     Sie gelten beim Schwellenwert mit dem besten F1-Wert, so wie in P3. Ob die **selbst gewählte** Schwelle der Gruppe
     gut ist, siehst du live an der Prüfstation auf dem Marktplatz.
 
-Gib den Gruppen ihre Zeile **vor** dem Marktplatz. Dort sollen sie den Unterschied zu ihren val-Werten erklären.
+Gib den Gruppen ihre Zeile **vor der Portfolio-Abgabe**. Sie brauchen sie für Teil 6 und das Plakat und erklären auf
+dem Marktplatz den Unterschied zu ihren val-Werten.
 
 ### 4 · Marktplatz organisieren
 
-- **Reihenfolge der Termine:** Modellabgabe → Testraum-Auswertung → Ergebnisse an die Gruppen → Portfolio (PDF) und
-  A3-Plakat → Marktplatz. Plane zwischen Modellabgabe und Portfolio-Abgabe einige Tage ein.
+- **Abgaben und Termine:** Die Gruppen geben genau drei Dinge ab: Modell, Portfolio (PDF) und Plakat. Trag im
+  Auftrag unter [Abgaben und Termine](projekt/auftrag.md#abgaben-und-termine) Ort und Termine ein (Word-Datei).
+  Reihenfolge: Modellabgabe → Testraum-Auswertung → Ergebnisse an die Gruppen → Portfolio-Abgabe → Marktplatz mit
+  Plakat. Plane zwischen Modellabgabe und Portfolio-Abgabe einige Tage ein.
 - **Zeitbedarf:** ca. **12 min pro Gruppe** (5 min Vorstellung, 2 min Live-Prüfung, 5 min Fachfragen).
   Bei 6 Gruppen sind das rund 75 min pro Lehrkraft bzw. Lehrkräfte-Team. Mit zwei Teams halbiert sich die Zeit.
 - **Live-Prüfung:** Lege selbst Teile hin, mindestens einmal einen **unvollständigen** Satz und ein Störobjekt.
   Achte darauf, ob die Gruppe ein **eigenes Programm** mit Stücklisten-Prüfung zeigt. Nur `yolo predict` oder
-  `yolo solutions` bedeutet laut Auftrag **Abzug**.
+  `yolo solutions` bedeutet laut Auftrag **0 Punkte** für S1–S5 (Bewertungsbogen 3.1–3.5).
 - **Fachfragen:** Jede Person bekommt ein bis zwei Fragen. **Du** wählst, wer antwortet. Am besten eine Frage zum eigenen
   Projekt (Plakat, Programm) und eine Verständnisfrage. Die Themen kennen die Gruppen aus dem Auftrag.
-- **Notenfeld:** Auf dem Deckblatt des Portfolios trägst du pro Person die Teilnoten ein: Portfolio, Plakat &
-  Vorstellung, Prüfstation (für die Gruppe) und Fachfragen (einzeln).
+- **Notenfeld:** Auf dem Deckblatt des Portfolios trägst du pro Person die Teilnoten ein: Portfolio und Prüfstation
+  (Gruppe), Plakat & Vorstellung (Plakat Gruppe, Vorstellung einzeln), Fachfragen (einzeln) sowie die Gesamtnote aus
+  dem Gesamtprozent.
 
 ## Bewertungsvorschlag
+
+Dieser Vorschlag gilt für **freie Projekte**. Für den Projektauftrag „KI-Prüfstation“ gilt die Gewichtung aus dem
+Auftrag (Abschnitt [So wird bewertet](projekt/auftrag.md#so-wird-bewertet)).
 
 | Bereich | Anteil | Woran erkennbar |
 |---|---|---|
