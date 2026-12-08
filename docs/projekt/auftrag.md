@@ -5,12 +5,12 @@
     - **Ziel:** Ein YOLO-Modell erkennt die Bauteile eures Bauteilsatzes und prüft, ob ein Satz vollständig ist.
     - **Ihr macht alles selbst:** fotografieren mit mehreren Kameras, mehrere hundert Bilder labeln, trainieren,
       mit Kennzahlen gezielt verbessern.
-    - **Die Prüfung:** Euer Modell wird in einem **anderen Raum mit anderem Licht** getestet, mit Fotos, die ihr nie gesehen habt.
     - **Eure Lösung:** die Prüfstation, ein eigenes Python-Programm (`pruefstation.py`), das die Stückliste kontrolliert.
       KI-Hilfe beim Programmieren ist erlaubt.
-    - **Ihr gebt genau drei Dinge ab:** das **Modell**, das **Portfolio** als PDF und ein **A3-Plakat**.
-      Alles Weitere steht unter [Abgaben und Termine](#abgaben-und-termine).
-    - **Am Ende:** Ihr stellt euer Projekt auf dem **Marktplatz** den Lehrkräften vor. Jede Person beantwortet Fachfragen.
+    - **Abgabe:** **zwei Tage vor dem Marktplatz** ladet ihr **drei Dateien** in den **Teams-Kanal** hoch:
+      Portfolio (PDF), Modell und Programm. Details: [Abgabe](#abgabe).
+    - **Marktplatz:** Alle Gruppen stellen gleichzeitig in einem großen Raum aus. Die Lehrkraft kommt an eure Station:
+      **8 Minuten** für Vorstellung am **A3-Plakat**, Live-Prüfung und **zwei Fachfragen**.
 
 [:material-file-word: Auftrag als Word-Datei (zum Anpassen und Drucken)](../assets/dateien/projektauftrag-ki-pruefstation.docx){ .md-button }
 
@@ -22,16 +22,19 @@ Bei der Rückgabe zählt bisher jemand von Hand nach, ob alles da ist. Das koste
 **Euer Auftrag:** Entwickelt eine **KI-Prüfstation**. Der Inhalt eines Satzes wird auf den Tisch gelegt, eine Kamera
 macht ein Foto, und das Modell erkennt und zählt die Bauteile. So sieht man sofort, ob der Satz vollständig ist.
 
-Die Prüfstation steht später **nicht** in eurem Klassenzimmer. Euer Modell muss deshalb auch in einem anderen Raum,
-bei anderem Licht und auf einem anderen Untergrund funktionieren.
+Die Prüfstation steht später **nicht** in eurem Klassenzimmer. Schon auf dem Marktplatz arbeitet sie in einem anderen
+Raum, bei anderem Licht und auf einem anderen Tisch. Euer Modell muss deshalb auch dort funktionieren.
 
 ## Euer Bauteilsatz
 
-Jede Gruppe bekommt von der Lehrkraft **einen** Bauteilsatz in einer Kiste. Die Klassen und ihre Reihenfolge sind
-**vorgegeben**: Übernehmt sie **genau so** in den Steckbrief in P1 (Abschnitt 2) und ins Portfolio (Teil 1), mit
-derselben Schreibweise und Reihenfolge. Sonst kann euer Modell im Testraum nicht ausgewertet werden.
+Jede Gruppe bekommt von der Lehrkraft **einen** Bauteilsatz in einer Kiste. Die Klassen sind **vorgegeben**.
+Übernehmt die Klassennamen **genau so** in den Steckbrief in P1 (Abschnitt 2) und ins Portfolio (Teil 1).
 
-| Satz | Klassen (genau so übernehmen) | Knackpunkt | Stufe |
+Auf der Kiste steht außerdem die **Stückliste**: So viele Teile jeder Klasse gehören zu einem **vollständigen Satz**,
+z. B. 2 × `widerstand`, 2 × `led`, 1 × `kondensator`, 1 × `taster`. Genau diese Stückliste prüft eure Prüfstation.
+Die übrigen Teile in der Kiste sind für eure Fotos.
+
+| Satz | Klassen | Knackpunkt | Stufe |
 |---|---|---|---|
 | A · Bauteile | `widerstand`, `led`, `kondensator`, `taster` | Kondensator und LED haben ähnliche Beinchen | ⭐ |
 | B · Verbinder | `wago_221`, `luesterklemme`, `aderendhuelse`, `kabelbinder` | Aderendhülsen sind klein | ⭐⭐ |
@@ -44,8 +47,8 @@ derselben Schreibweise und Reihenfolge. Sonst kann euer Modell im Testraum nicht
 
 ## Anforderungen
 
-Diese Punkte sind **Pflicht**. Die Mengen gelten für eine Dreiergruppe. Bei 2 oder 4 Personen gilt: mindestens 100 gelabelte
-Bilder pro Person (also 200 bzw. 400). Alle anderen Mindestwerte bleiben gleich.
+Diese Punkte sind **Pflicht**. Die Mengen gelten für eine Dreiergruppe. Bei 2 oder 4 Personen gilt: mindestens
+100 gelabelte Bilder pro Person (also 200 bzw. 400). Alle anderen Mindestwerte bleiben gleich.
 
 | Nr. | Anforderung | Mindestens |
 |---|---|---|
@@ -54,15 +57,16 @@ Bilder pro Person (also 200 bzw. 400). Alle anderen Mindestwerte bleiben gleich.
 | 3 | **Kameras** | 2 verschiedene, z. B. Handy und Laptop-Webcam. Mindestens ein Drittel der Fotos mit einer **Webcam**, denn die Prüfstation arbeitet mit einer Webcam |
 | 4 | **Vielfalt** | 3 Untergründe, 3 Lichtsituationen (z. B. Deckenlicht, Tageslicht, Schreibtischlampe), Teile auch überlappend, gedreht, am Bildrand |
 | 5 | **Leerbilder** | 5–10 % Fotos nur mit Störobjekten oder leerem Untergrund |
-| 6 | **Drehbuch zur Bilderstellung** | schriftlich, 1–2 Seiten, wird Teil 2 des Portfolios → [Das Drehbuch zur Bilderstellung](#das-drehbuch-zur-bilderstellung) |
+| 6 | **Drehbuch zur Bilderstellung** | schriftlich, 1–2 Seiten → [Das Drehbuch zur Bilderstellung](#das-drehbuch-zur-bilderstellung) |
 | 7 | **Training und Verbesserung** | Modell v1 und **mindestens ein** gezieltes Nachtraining (v2) mit Hypothese |
-| 8 | **Kennzahlen** | Precision, Recall, F1, mAP50 und mAP50-95 für jede Version, schwächste Klasse, begründete Confidence-Schwelle, eingetragen im Versions-Logbuch (Teil 4 des Portfolios) |
-| 9 | **Prüfstation** | eigenes Python-Programm `pruefstation.py` mit Stücklisten-Prüfung, vorgeführt auf dem Marktplatz → [Eure Lösung: die Prüfstation](#eure-losung-die-prufstation) |
-| 10 | **Plakat** | A3 quer, farbig gedruckt, zeigt die Leistung des Modells → [Das Plakat](#das-plakat) |
-| 11 | **Portfolio** | nach der Word-Vorlage, abgegeben als PDF → [Das Portfolio](#das-portfolio) |
+| 8 | **Kennzahlen** | Precision, Recall, F1, mAP50 und mAP50-95 für jede Version, schwächste Klasse, begründete Confidence-Schwelle |
+| 9 | **Prüfstation** | eigenes Python-Programm `pruefstation.py` mit Stücklisten-Prüfung → [Eure Lösung: die Prüfstation](#eure-losung-die-prufstation) |
+| 10 | **Praxistest** | 10 Prüfungen mit eurer Prüfstation in einem anderen Raum → [Der Praxistest](#der-praxistest) |
+| 11 | **Portfolio** | nach der Word-Vorlage, als PDF → [Das Portfolio](#das-portfolio) |
+| 12 | **Plakat** | A3 quer, farbig gedruckt → [Das Plakat](#das-plakat) |
 
-**Was davon gebt ihr ab?** Nur das **Modell**, das **Portfolio** und das **Plakat**. Drehbuch, Kennzahlen,
-Confidence-Schwelle und Programmcode stehen im Portfolio. Termine und Dateinamen: [Abgaben und Termine](#abgaben-und-termine).
+Drehbuch, Kennzahlen, Schwelle und Praxistest schreibt ihr **ins Portfolio**. Was ihr wann und wo abgebt, steht unter
+[Abgabe](#abgabe).
 
 **Werkzeuge:** die Projektvorlage mit P1, P2 und P3, **Label Studio** zum Labeln und **Google Colab** zum Training.
 Andere Labelwerkzeuge (z. B. Online-Dienste) sind nicht erlaubt, denn eure Fotos bleiben auf euren Laptops.
@@ -71,13 +75,14 @@ Für das Programm der Prüfstation dürft ihr einen **KI-Assistenten** nutzen.
 ## Das Drehbuch zur Bilderstellung
 
 Das Drehbuch ist eine **schriftliche Anleitung**, mit der eine fremde Gruppe euren Datensatz in gleicher Qualität
-**nachbauen** könnte. Ihr schreibt es zu Beginn als Entwurf, verbessert es während der Arbeit und gebt es als Teil 2
-des [Portfolios](#das-portfolio) ab. Umfang: 1–2 Seiten.
+**nachbauen** könnte. Ihr schreibt es zu Beginn als Entwurf, verbessert es während der Arbeit und übernehmt es als
+Teil 2 ins [Portfolio](#das-portfolio). Umfang: 1–2 Seiten.
 
 Es enthält:
 
 1. **Aufnahmeplan:** Welche Kameras, Untergründe und Lichtsituationen? Wie viele Fotos pro Kombination?
-   Wie viele Teile liegen auf einem Foto, wie werden sie angeordnet? (Vorlage: P1, Abschnitt 3.5)
+   Wie viele Teile liegen auf einem Foto, wie werden sie angeordnet? Wie viele Leerbilder und Fotos mit Störobjekten?
+   (Vorlage: P1, Abschnitt 3.5)
 2. **Kamera-Einstellungen:** Abstand und Winkel zum Tisch, Auflösung, Handy oder Webcam, Hoch- oder Querformat.
 3. **Ordner und Dateinamen:** Wer legt welche Fotos wohin? (z. B. `1_rohbilder/anna_handy/`)
 4. **Label-Regeln für jede Klasse:** Was gehört in die Box, was nicht? Was tun bei halb verdeckten Teilen oder Teilen
@@ -98,7 +103,7 @@ Ihr verbessert euer Modell **nicht nach Gefühl**, sondern mit Kennzahlen. Grund
 **So geht ihr vor:**
 
 1. **Erfolgskriterium festlegen** (im Steckbrief, vor dem ersten Foto), z. B.:
-   *„Jede Klasse erreicht auf val mAP50 ≥ 0,85, und im Live-Test werden 9 von 10 vollständigen Sätzen richtig erkannt.“*
+   *„Jede Klasse erreicht auf val mAP50 ≥ 0,85, und im Praxistest werden 9 von 10 Sätzen richtig geprüft.“*
 2. **v1 trainieren und auswerten** (P3): Lernkurven, Tabelle pro Klasse, Confusion Matrix, Fehleranalyse.
 3. **Schwächste Stelle finden:** Welche Klasse ist am schlechtesten? Gibt es Verwechslungen (Confusion Matrix),
    Fehlalarme (Precision niedrig) oder übersehene Teile (Recall niedrig)?
@@ -107,6 +112,7 @@ Ihr verbessert euer Modell **nicht nach Gefühl**, sondern mit Kennzahlen. Grund
 6. **Fair vergleichen** (P3, Abschnitt 9): v1 und v2 auf denselben val-Bildern. Hat sich die Hypothese bestätigt?
 7. **Confidence-Schwelle wählen:** aus der F1-Kurve. Begründet, ob für eure Prüfstation Precision oder Recall
    wichtiger ist. (Was ist schlimmer: ein Teil wird übersehen, oder ein Teil wird gezählt, das nicht da ist?)
+8. **Abschlusstest:** Mit dem endgültigen Modell wertet ihr euren test-Teil **einmal** aus (P3, Abschnitt 10).
 
 Jede Version tragt ihr ins **Versions-Logbuch** ein: was geändert wurde, die Hypothese und die Kennzahlen
 Precision, Recall, F1, mAP50, mAP50-95 und die schwächste Klasse. Die Tabellen dafür stehen in der
@@ -114,23 +120,21 @@ Precision, Recall, F1, mAP50, mAP50-95 und die schwächste Klasse. Die Tabellen 
 
 F1 berechnet ihr aus Precision und Recall: **F1 = 2 · P · R / (P + R)**.
 
-## Der Testraum
+## Der Praxistest
 
-Euer Modell wird am Ende in einem **anderen Raum** geprüft: anderes Licht, anderer Tisch, Kamera wie an der Prüfstation.
-Die Lehrkraft hat dort Fotos eurer Bauteilsätze aufgenommen und gelabelt. **Diese Fotos bekommt ihr nicht zu sehen.**
-Sie werden genau **einmal** benutzt: mit dem Modell, das ihr abgebt.
+Kennzahlen auf val sagen nur, wie gut euer Modell **eure eigenen** Fotos kennt. Ob die Prüfstation im Einsatz
+funktioniert, zeigt erst der Praxistest. Ihr macht ihn **selbst**, wenn eure Prüfstation läuft:
 
-- Ihr gebt **ein** Modell ab (Abgabe 1), siehe [Abgaben und Termine](#abgaben-und-termine). Danach wird nicht mehr
-  trainiert.
-- Euren eigenen test-Teil aus P2 wertet ihr wie gewohnt einmal am Ende aus (P3, Abschnitt 10). Die eigentliche Prüfung
-  ist aber der Testraum.
-- Danach bekommt ihr eure Ergebnisse aus dem Testraum (Precision, Recall, F1, mAP50, mAP50-95, mAP50 pro Klasse).
-  Sie gehören in Teil 6 des Portfolios und auf das Plakat.
-- Auf dem Marktplatz erklärt ihr, **warum** die Werte im Testraum anders sind als auf euren val-Bildern.
+1. Geht in einen **anderen Raum** oder an einen Platz mit anderem Licht und anderem Tisch.
+2. Macht **10 Prüfungen** mit eurer Prüfstation: mindestens **4 unvollständige** Sätze, auch mit Störobjekten.
+3. Speichert jede Prüfung mit der Taste (Anforderung S4). So entsteht euer Protokoll.
+4. Zählt: Wie viele der 10 Prüfungen waren **richtig**? Was ging bei den falschen schief?
+
+Das Ergebnis kommt in Teil 6 des Portfolios und auf das Plakat.
 
 !!! warning "Darauf kommt es an"
-    Ihr kennt den Testraum nicht genau. Ein Modell, das nur euer Klassenzimmer kennt, wird dort schlechter.
-    **Vielfalt bei Licht, Untergrund und Kamera** ist deshalb wichtiger als die letzte Kommastelle auf val.
+    Ein Modell, das nur euer Klassenzimmer kennt, versagt im großen Raum des Marktplatzes. **Vielfalt bei Licht,
+    Untergrund und Kamera** ist deshalb wichtiger als die letzte Kommastelle auf val.
 
 ## Eure Lösung: die Prüfstation
 
@@ -164,9 +168,9 @@ from collections import Counter
 import cv2
 from ultralytics import YOLO
 
-MODELL = "gruppe_name.pt"          # ← euer Modell
+MODELL = "gruppe_mueller.pt"       # ← euer Modell (gruppe_<name>.pt)
 CONF = 0.45                        # ← eure Schwelle (F1-Kurve)
-STUECKLISTE = {"widerstand": 3, "led": 2, "taster": 1}  # ← Stückliste
+STUECKLISTE = {"widerstand": 2, "led": 2, "kondensator": 1, "taster": 1}  # ← Stückliste von der Kiste
 
 modell = YOLO(MODELL)
 kamera = cv2.VideoCapture(0)       # 0 = erste Kamera, sonst 1
@@ -197,17 +201,17 @@ Welche Beleuchtung? Welche Schwelle, und warum? Wo sind die Grenzen eurer Prüfs
 ## Ablauf und Meilensteine
 
 Die Zeiten gelten **pro Person**. Fotografieren und Labeln könnt ihr zum Teil als Hausaufgabe erledigen.
-An jedem **Kontrollpunkt** zeigt ihr der Lehrkraft kurz euren Stand. Das ist **keine** Abgabe.
+Ob ein Meilenstein erreicht ist, prüft ihr **selbst** in der Gruppe.
 
-| Phase | Zeit | Was ihr tut | Notebook | Kontrollpunkt |
+| Phase | Zeit | Was ihr tut | Notebook | Meilenstein: fertig, wenn … |
 |---|---|---|---|---|
-| 1 · Planen | 0,75 h | Bauteilsatz ansehen, Rollen verteilen, Steckbrief mit Erfolgskriterium, Drehbuch-Entwurf (Aufnahmeplan, Label-Regeln) | P1, 1–3 | **K1:** Steckbrief und Drehbuch-Entwurf freigegeben |
-| 2 · Fotografieren | 1,25 h | Fotos nach Aufnahmeplan mit 2 Kameras, importieren, sichten, aussortieren | P1, 4–8 | **K2:** Bilanz: Fotos pro Kamera, Untergrund, Licht |
-| 3 · Labeln | 1,75 h | Pakete verteilen, labeln in Label Studio, exportieren, prüfen, Datensatz v1 bauen | P2 | **K3:** Statistik: Objekte pro Klasse, Ausschnitte geprüft |
-| 4 · Training v1 | 0,75 h | trainieren, auswerten, schwächste Stelle finden, Hypothese | P3 | **K4:** Logbuch v1 und Hypothese |
-| 5 · Verbessern | 1,25 h | gezielt Fotos oder Labels ergänzen, Datensatz v2, Nachtraining, fairer Vergleich, Schwelle wählen | P1 → P2 → P3 | **K5:** Logbuch v2 vorzeigen, danach **Abgabe 1** (Modell) |
-| 6 · Prüfstation | 1 h | Programm schreiben und testen (parallel zu Phase 5 möglich) | – | **K6:** Programm erfüllt S1–S5 |
-| 7 · Abschluss | 1,25 h | Plakat gestalten und drucken, Portfolio fertigstellen, Vorstellung üben | – | **K7:** gedrucktes Plakat vorzeigen, danach **Abgabe 2** (Portfolio) |
+| 1 · Planen | 0,75 h | Bauteilsatz ansehen, Rollen verteilen, Steckbrief mit Erfolgskriterium, Drehbuch-Entwurf (Aufnahmeplan, Label-Regeln) | P1, 1–3 | Steckbrief und Drehbuch-Entwurf stehen |
+| 2 · Fotografieren | 1,25 h | Fotos nach Aufnahmeplan mit 2 Kameras, importieren, sichten, aussortieren | P1, 4–8 | Bilanz passt: Fotos pro Kamera, Untergrund, Licht |
+| 3 · Labeln | 1,75 h | Pakete verteilen, labeln in Label Studio, exportieren, prüfen, Datensatz v1 bauen | P2 | Mindestwerte 1–5 erreicht, Ausschnitte geprüft |
+| 4 · Training v1 | 0,75 h | trainieren, auswerten, schwächste Stelle finden, Hypothese | P3 | Logbuch v1 und Hypothese stehen |
+| 5 · Verbessern | 1,25 h | gezielt Fotos oder Labels ergänzen, Datensatz v2, Nachtraining, fairer Vergleich, Schwelle wählen, Abschlusstest | P1 → P2 → P3 | Logbuch v2 steht, endgültiges Modell gewählt |
+| 6 · Prüfstation | 1 h | Programm schreiben und testen (parallel zu Phase 5 möglich), Praxistest | – | S1–S5 erfüllt, Praxistest gemacht |
+| 7 · Abschluss | 1,25 h | Portfolio fertigstellen, Plakat gestalten und drucken, Vorstellung üben | – | **Abgabe** hochgeladen, Plakat gedruckt |
 
 !!! tip "Arbeit aufteilen"
     Während die Rolle **Training** in Colab trainiert, kann jemand anderes schon das Programm schreiben.
@@ -216,40 +220,45 @@ An jedem **Kontrollpunkt** zeigt ihr der Lehrkraft kurz euren Stand. Das ist **k
 Wie ihr die Arbeit auf mehrere Laptops verteilt: [Eigenes Projekt › Wer macht was?](index.md#wer-macht-was-auf-welchem-laptop).
 Rollen: [Eigenes Projekt › Rollen](index.md#rollen).
 
-## Abgaben und Termine
+## Abgabe
 
-Ihr gebt **genau drei Dinge** ab. Alles andere (Steckbrief, Drehbuch, Datensatz-Zahlen, Versions-Logbuch mit
-Kennzahlen und Confidence-Schwelle, Reflexion, Programmcode) steht **im Portfolio** und wird **nicht** einzeln abgegeben.
+**Spätestens zwei Tage vor dem Marktplatz** ladet ihr **drei Dateien** in den **Teams-Kanal** hoch. Eine Person
+lädt für die ganze Gruppe hoch. Legt dafür im Kanal unter **Dateien** einen Ordner `gruppe_<name>` an und ladet die
+drei Dateien dort hinein.
 
-| Abgabe | Was | Form und Dateiname | Wo? | Bis wann? |
-|---|---|---|---|---|
-| **1** | **Modell** | die Datei eurer besten Version aus P3 (in Drive unter `YOLO_Projekt/modelle/`, z. B. `v2_yolo26n_best.pt`), umbenannt in `gruppe_<name>.pt`. Nur diese eine Datei | ………… | ………… |
-| **2** | **Portfolio** | **eine** PDF-Datei `portfolio_gruppe_<name>.pdf` nach der Vorlage, mit dem Programmcode im Anhang | ………… | ………… |
-| **3** | **Plakat** | A3 quer, farbig gedruckt | bringt ihr zum Marktplatz mit | Marktplatz: ………… |
+| Datei | Inhalt |
+|---|---|
+| **Portfolio:** `portfolio_gruppe_<name>.pdf` | **eine** PDF-Datei nach der [Vorlage](#das-portfolio) |
+| **Modell:** `gruppe_<name>.pt` | euer endgültiges Modell aus P3 (in Drive unter `YOLO_Projekt/modelle/<LAUF>_best.pt`, z. B. `v2_feintuning_best.pt`), umbenannt |
+| **Programm:** `pruefstation.py` | eure Prüfstation, die genau dieses Modell lädt (`MODELL = "gruppe_<name>.pt"`) |
 
-Ort und Termine trägt die Lehrkraft ein. Für `<name>` setzt ihr euren **Gruppennamen** ein: klein geschrieben, ohne
-Umlaute und Leerzeichen, in beiden Dateien gleich. Beispiel: `gruppe_mueller.pt` und `portfolio_gruppe_mueller.pdf`.
+| Termin | Datum |
+|---|---|
+| Abgabe im Teams-Kanal | ……………… bis ……… Uhr |
+| Marktplatz | ……………… |
 
-**Die Reihenfolge ist wichtig:**
+Die genauen Termine nennt euch die Lehrkraft.
 
-1. **Abgabe 1:** Ihr gebt das Modell ab. Danach wird nicht mehr trainiert.
-2. Die Lehrkraft prüft euer Modell im Testraum und gibt euch die Ergebnisse.
-3. Mit diesen Ergebnissen stellt ihr Portfolio (Teil 6) und Plakat fertig. **Abgabe 2:** das Portfolio.
-4. **Abgabe 3:** Ihr bringt das gedruckte Plakat zum Marktplatz mit und führt dort eure Prüfstation vor.
+Für `<name>` setzt ihr euren **Gruppennamen** ein: klein geschrieben, ohne Umlaute und Leerzeichen, in allen Dateien
+gleich. Beispiel: `portfolio_gruppe_mueller.pdf` und `gruppe_mueller.pt`.
+
+Nach der Abgabe ändert ihr **nichts** mehr an Modell und Programm. Auf dem Marktplatz führt ihr genau diese Fassung vor.
+Das **Plakat** gebt ihr nicht ab: Ihr bringt es gedruckt zum Marktplatz mit.
 
 ## Das Plakat
 
 Das Plakat ist **A3 im Querformat, farbig gedruckt**. Es zeigt auf einen Blick, **wie gut euer Modell ist** und woran
-man das erkennt. Gestaltet es am Laptop (z. B. PowerPoint mit Foliengröße A3), druckt es aus und bringt es zum Marktplatz mit (Abgabe 3).
+man das erkennt. Gestaltet es am Laptop (z. B. PowerPoint mit Foliengröße A3), druckt es aus und bringt es zum
+Marktplatz mit.
 
 | Bereich | Inhalt |
 |---|---|
 | **Kopf** | Projekttitel, Gruppe, Namen, Bauteilsatz |
 | **Aufgabe** | 1–2 Sätze: Was prüft eure Station? Stückliste |
 | **Datensatz** | Zahlen (Bilder, Objekte pro Klasse, Kameras, Untergründe, Licht) und 3–4 kleine Beispielfotos |
-| **So gut ist unser Modell** | Tabelle v1 · v2 · Testraum mit Precision, Recall, F1, mAP50, mAP50-95. Dazu **ein** Diagramm aus P3: Confusion Matrix **oder** F1-Kurve |
-| **Erkennung im Bild** | 2 Fotos mit Boxen: eine gelungene Prüfung und ein **typischer Fehler** aus der Fehleranalyse, jeweils mit Erklärung |
-| **Erkenntnis** | Was hat am meisten gebracht? Warum ist das Ergebnis im Testraum so, wie es ist? |
+| **So gut ist unser Modell** | Tabelle v1 · v2 · test mit Precision, Recall, F1, mAP50, mAP50-95, dazu das Ergebnis des Praxistests (z. B. 8 von 10 richtig). Dazu **ein** Diagramm aus P3: Confusion Matrix **oder** F1-Kurve |
+| **Erkennung im Bild** | 2 Fotos mit Boxen aus eurem Protokoll: eine gelungene Prüfung und ein **typischer Fehler**, jeweils mit Erklärung |
+| **Erkenntnis** | Was hat am meisten gebracht? Warum ist das Ergebnis im Praxistest so, wie es ist? |
 
 !!! tip "Gut lesbar"
     Schrift mindestens 14 pt, Überschriften größer. Lieber wenige große Bilder als viele kleine. Jede Zahl und jedes
@@ -258,8 +267,7 @@ man das erkennt. Gestaltet es am Laptop (z. B. PowerPoint mit Foliengröße A3),
 ## Das Portfolio
 
 Das Portfolio dokumentiert euer Projekt **kurz und vollständig**. Die Lehrkraft legt es zu den Prüfungsunterlagen.
-Nehmt die **Word-Vorlage**, füllt sie aus und gebt sie als **eine PDF-Datei** ab (Abgabe 2), Dateiname
-`portfolio_gruppe_<name>.pdf`.
+Nehmt die **Word-Vorlage**, füllt sie aus und speichert sie als **eine PDF-Datei** `portfolio_gruppe_<name>.pdf`.
 
 [:material-file-word: Portfolio-Vorlage (Word)](../assets/dateien/portfolio-vorlage-ki-pruefstation.docx){ .md-button .md-button--primary }
 
@@ -271,40 +279,47 @@ Nehmt die **Word-Vorlage**, füllt sie aus und gebt sie als **eine PDF-Datei** a
 | 3 · Datensatz | Zahlen und Aufteilung train/val/test aus P2 | ¼ Seite |
 | 4 · Versions-Logbuch | Änderung und Hypothese jeder Version, Kennzahlen, schwächste Klasse, gewählte Confidence-Schwelle mit Begründung | ½ Seite |
 | 5 · Prüfstation | Einsatzkonzept, Beschreibung des Programms, **Nutzung von KI** (welches Werkzeug, wofür) | 1 Seite |
-| 6 · Testraum und Reflexion | Ergebnis im Testraum, Vergleich mit val, Erfolgskriterium erreicht? Was würdet ihr verbessern? | ½ Seite |
+| 6 · Test und Reflexion | Abschlusstest (test) im Vergleich mit val, Ergebnis des Praxistests, Erfolgskriterium erreicht? Was würdet ihr verbessern? | ½ Seite |
 | 7 · Wer hat was gemacht? | Beitrag jeder Person | ¼ Seite |
-| Anhang | Programmcode `pruefstation.py` | – |
+
+Den Programmcode fügt ihr **nicht** ins Portfolio ein. Ihr ladet ihn als eigene Datei hoch.
 
 ## Der Marktplatz
 
-Jede Gruppe baut eine **Station** auf: das Plakat an der Wand, auf dem Tisch ein Laptop mit `pruefstation.py`, eurem
-abgegebenen Modell und der Webcam, dazu euer Bauteilsatz. **Lehrkräfte** gehen von Station zu Station. Pro Gruppe gibt es ein Zeitfenster von **ca. 12 Minuten**:
+Alle Gruppen stellen **gleichzeitig** in einem großen Raum aus. Jede Gruppe baut eine **Station** auf: das Plakat an
+der Wand, auf dem Tisch ein Laptop mit Webcam, auf dem `pruefstation.py` mit eurem Modell **schon läuft**, dazu euer
+Bauteilsatz. Die Lehrkraft geht von Station zu Station. Pro Gruppe hat sie **höchstens 8 Minuten**:
 
-1. **Vorstellung (ca. 5 min):** Ihr erklärt am Plakat Aufgabe, Datensatz und Ergebnisse. **Alle** aus der Gruppe sprechen.
-2. **Live-Prüfung (ca. 2 min):** Die Lehrkraft legt Teile hin, auch einen unvollständigen Satz. Euer Programm prüft.
-3. **Fachfragen (ca. 5 min):** Jede Person beantwortet **ein bis zwei Fragen**. Die Lehrkraft bestimmt, wer antwortet.
+1. **Vorstellung (ca. 3 min):** Ihr erklärt am Plakat Aufgabe, Datensatz und Ergebnisse. **Alle** aus der Gruppe sprechen.
+2. **Live-Prüfung (ca. 2 min):** Die Lehrkraft legt Teile hin: einen vollständigen und einen unvollständigen Satz,
+   auch mit Störobjekten. Euer Programm prüft, ihr speichert die Prüfung mit der Taste (S4).
+3. **Zwei Fachfragen (ca. 3 min):** an **zwei verschiedene** Personen, die die Lehrkraft auswählt. Nur die gefragte
+   Person antwortet. Jede Person muss also auf jedes Thema vorbereitet sein.
+
+Die Lehrkraft kommt in beliebiger Reihenfolge. Haltet eure Station die ganze Zeit bereit: Programm läuft, Laptop am
+Strom. Die Zeit ist knapp: Übt die Vorstellung vorher mit Stoppuhr.
 
 ## So wird bewertet
 
-Jede Person bekommt eine **eigene Note**. Sie setzt sich aus Gruppen- und Einzelleistungen zusammen:
+Die Note setzt sich aus vier Teilen zusammen. Sie gilt für die **ganze Gruppe**:
 
-| Teil | Wer? | Gewicht | Darauf kommt es an |
+| Teil | Wann? | Gewicht | Darauf kommt es an |
 |---|---|---|---|
-| **Portfolio** | Gruppe | 30 % | Steckbrief mit messbarem Erfolgskriterium, nachbaubares Drehbuch, Mindestwerte 1–5 aus den Anforderungen an den Datensatz erfüllt, Versions-Logbuch mit begründeter Hypothese und Schwelle, KI-Nutzung offengelegt, ehrliche Reflexion |
-| **Plakat & Vorstellung** | Plakat: Gruppe, Vorstellung: jede Person | 20 % | alle Bereiche vollständig, Kennzahlen stimmen mit dem Portfolio überein, Fehlerbeispiel erklärt, gut lesbar; fachlich richtig und verständlich vorgestellt |
-| **Prüfstation** | Gruppe | 20 % | S1–S5 erfüllt, Live-Prüfung mit vollständigem und unvollständigem Satz, falsche Erkennungen erklären können |
-| **Fachfragen** | jede Person | 30 % | richtige Antworten, begründet und mit **eurem eigenen Projekt** verknüpft |
+| **Portfolio** | nach der Abgabe | 30 % | Steckbrief mit messbarem Erfolgskriterium, nachbaubares Drehbuch, Mindestwerte 1–5 aus den Anforderungen erfüllt, Versions-Logbuch mit begründeter Hypothese und Schwelle, Praxistest, KI-Nutzung offengelegt, ehrliche Reflexion |
+| **Plakat & Vorstellung** | Marktplatz | 20 % | alle Bereiche vollständig, Kennzahlen stimmen mit dem Portfolio überein, Fehlerbeispiel erklärt, gut lesbar; fachlich richtig und verständlich vorgestellt |
+| **Prüfstation** | Marktplatz | 20 % | S1–S5 erfüllt, Live-Prüfung mit vollständigem und unvollständigem Satz, falsche Erkennungen erklären können |
+| **Fachfragen** | Marktplatz | 30 % | richtige Antworten, begründet und mit **eurem eigenen Projekt** verknüpft |
 
-- Die **Testraum-Zahlen** selbst werden **nicht** benotet, denn die Bauteilsätze sind unterschiedlich schwer.
+- Die **Höhe** eurer Kennzahlen wird **nicht** direkt benotet, denn die Bauteilsätze sind unterschiedlich schwer.
   Es zählt, wie ihr mit den Kennzahlen **arbeitet** und euer Ergebnis **erklärt**.
 - Zeigt ihr statt eines eigenen Programms nur `yolo predict` oder `yolo solutions`, gibt es für
   **S1–S5 keine Punkte**. Abzug gibt es auch, wenn niemand den Code erklären kann.
-- Hat eine Person deutlich weniger beigetragen (Portfolio Teil 7, Kontrollpunkte), kann ihre Note bei den
-  Gruppenteilen niedriger ausfallen.
+- Kommt die Abgabe zu spät oder unvollständig, gibt es Abzug beim Portfolio.
+- Hat eine Person deutlich weniger beigetragen (Portfolio Teil 7, Vorstellung), kann ihre Note niedriger ausfallen.
 
 ## Darauf solltet ihr antworten können
 
-Bei den Fachfragen kann **jede Person** zu **jedem Teil** des Projekts gefragt werden, nicht nur zu ihrer Rolle.
+Jede Person kann zu **jedem Teil** des Projekts gefragt werden, nicht nur zu ihrer Rolle.
 Bereitet euch auf diese Themen vor:
 
 - Was bedeuten **Precision**, **Recall** und **F1** bei eurer Prüfstation? Gebt jeweils ein Beispiel mit euren Bauteilen.
@@ -313,8 +328,9 @@ Bereitet euch auf diese Themen vor:
 - Was zeigt eure **Confusion Matrix**? Welche Klassen werden verwechselt, und warum?
 - Was ist der Unterschied zwischen **train**, **val** und **test**? Warum darf der Test nur **einmal** benutzt werden?
 - Woran erkennt man **Overfitting** in den Lernkurven?
-- Warum ist euer Modell im **Testraum** anders als auf val? Was hättet ihr beim Fotografieren anders machen können?
+- Warum ist euer Modell im **Praxistest** schlechter oder besser als auf val? Was hättet ihr beim Fotografieren anders
+  machen können?
 - Welche **Hypothese** hattet ihr beim Nachtraining, und hat sie sich bestätigt?
 - Wie funktioniert das **Training**? (Epoche, `best.pt` und `last.pt`, Augmentation, vortrainiertes Startmodell)
-- Wozu dienen **Leerbilder** und einheitliche **Label-Regeln**?
+- Wozu dienen **Leerbilder** und einheitliche **Label-Regeln**? Wie speichern Label Studio und YOLO eine Box?
 - Wie funktioniert euer **Programm**? Was passiert in einer bestimmten Zeile? Wie habt ihr die **KI** dabei genutzt?

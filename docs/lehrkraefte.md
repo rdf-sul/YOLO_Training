@@ -175,10 +175,10 @@ Danach gemeinsam überlegen: *„Was müssten wir für Runde 2 ändern?“* Ein 
 
 Jetzt arbeiten **Gruppen mit 2–4 Personen** an einer eigenen Idee. Du wechselst von der Vorführrolle in die **Beratung**.
 
-!!! tip "Fertiger Auftrag mit Bauteilsätzen, Testraum und Marktplatz"
+!!! tip "Fertiger Auftrag mit Bauteilsätzen, Praxistest und Marktplatz"
     Statt einer freien Idee kannst du den Gruppen den [Projektauftrag: KI-Prüfstation](projekt/auftrag.md) geben
-    (**5 · Projekt › Projektauftrag**). Was du dafür vorbereitest, steht unten unter
-    [Projektauftrag vorbereiten](#projektauftrag-ki-prufstation-vorbereiten).
+    (**5 · Projekt › Projektauftrag**). Dort prüfen die Gruppen ihre Meilensteine **selbst**. Dann entfallen die Freigabe
+    des Steckbriefs (Start, Schritt 3), die Kontrollpunkte in der Tabelle unten und das Abnehmen der Kontrollpunkte. Was du vorbereitest, steht unter [Projektauftrag vorbereiten](#projektauftrag-ki-prufstation-vorbereiten).
 
 ### Start (1 UE)
 
@@ -234,95 +234,48 @@ Fotografieren und Labeln laufen zum Teil als **Hausaufgabe**. Plane das bei der 
 ## Projektauftrag „KI-Prüfstation“ vorbereiten
 
 !!! info "📍 Reiter 5 · Projekt › Projektauftrag"
-    Den Auftrag für die Gruppen findest du unter [Projektauftrag](projekt/auftrag.md). In der Word-Fassung des Auftrags trägst du nur Ort und Termine der Abgaben ein.
+    Den Auftrag für die Gruppen findest du unter [Projektauftrag](projekt/auftrag.md). In der Word-Fassung trägst du
+    nur die beiden Termine ein: Abgabe im Teams-Kanal und Marktplatz.
+
+Du nimmst **während des Projekts nichts ab** und gibst den Gruppen **vor dem Marktplatz keine Rückmeldung**. Die Gruppen kontrollieren ihre Meilensteine selbst
+und machen ihren Praxistest selbst. Deine Arbeit: Bauteilsätze packen, Teams-Kanal anlegen, Portfolios lesen, am
+Marktplatz bewerten.
 
 ### 1 · Bauteilsätze packen (vor Projektbeginn)
 
 - Pro Gruppe eine Kiste mit **einem** Satz. Die Tabelle im Auftrag ist ein Vorschlag, passe sie an deinen Bestand an.
-- **Klassenliste mit Reihenfolge festlegen** und auf die Kiste kleben. Die Gruppen übernehmen sie genau so in den
-  Steckbrief. Nur dann passt ihr Modell zu deinen Testraum-Labels.
+- **Klassenliste und Stückliste** auf die Kiste kleben, z. B. 2 × widerstand, 2 × led, 1 × kondensator, 1 × taster.
+  Die Stückliste legt fest, was ein **vollständiger Satz** ist. Die Gruppen übernehmen sie in ihr Programm.
 - Pro Klasse **6–10 Teile** in die Kiste, damit auf einem Foto mehrere Objekte liegen. Dazu ein paar **Störobjekte**
   (Kabelreste, Schrauben).
 - Zwei Gruppen dürfen denselben Satz bekommen. Dann lassen sich die Ergebnisse direkt vergleichen.
 
-### 2 · Testraum-Fotos aufnehmen und labeln (bis zur Modellabgabe)
+### 2 · Teams-Kanal und Termine
 
-1. Pro Bauteilsatz im **Testraum** **40–60 Fotos** mit der Webcam aufnehmen, die später an der Prüfstation steht.
-   Anordnungen mischen: vollständige und unvollständige Sätze, Teile gedreht, überlappend, mit Störobjekten.
-   Die Gruppen sehen diese Fotos **nicht**.
-2. Für jeden Satz einen eigenen Projektordner aus der Vorlage anlegen, z. B. `C:\YOLO\testraum_A\`, und wie ein
-   Schüler vorgehen: P1 mit **genau der Klassenliste des Satzes**, dann P2 (labeln in Label Studio, Datensatz bauen).
-   Rechne mit **30–45 min** pro Satz.
+- **Termine festlegen:** Marktplatz und Abgabe **zwei Tage vorher**. Beide Daten in die Word-Fassung des Auftrags eintragen.
+- **Teams-Kanal** für die Abgabe anlegen. Jede Gruppe legt dort unter **Dateien** einen Ordner
+  `gruppe_<name>` an und lädt drei Dateien hinein: `portfolio_gruppe_<name>.pdf`, `gruppe_<name>.pt` und `pruefstation.py`.
+- In den zwei Tagen bis zum Marktplatz liest du die Portfolios und bewertest sie (Bewertungsbogen, Seite A).
+  Notiere dir dabei pro Gruppe eine Frage zum eigenen Projekt.
+  S3 (Schwelle) und S5 (Beenden, Kameratest) kannst du dabei schon im abgegebenen Code abhaken. Das spart an der Station Zeit.
 
-### 3 · Abgegebene Modelle auswerten
+### 3 · Marktplatz durchführen
 
-Lege die Modelle der Gruppen mit diesem Satz in den Unterordner `abgaben\` des Testraum-Projekts, z. B.
-`C:\YOLO\testraum_A\abgaben\gruppe_mueller.pt`. Speichere das folgende Skript als `testraum_auswerten.py` im
-Projektordner und starte es im Terminal mit `uv run python testraum_auswerten.py`:
-
-```python
-# Testraum-Auswertung: alle abgegebenen Modelle auf den verdeckten Testraum-Fotos messen
-from pathlib import Path
-import pandas as pd
-import yaml
-from ultralytics import YOLO
-
-TESTSATZ = Path("4_datensatz/datensatz_v1")   # von P2 aus den Testraum-Fotos gebaut
-ABGABEN = Path("abgaben")                     # hier liegen die Modelle der Gruppen, z. B. gruppe_mueller.pt
-
-info = yaml.safe_load((TESTSATZ / "data.yaml").read_text(encoding="utf-8"))
-namen = list(info["names"].values()) if isinstance(info["names"], dict) else list(info["names"])
-teile = [f"images/{t}" for t in ("train", "val", "test") if (TESTSATZ / "images" / t).is_dir()]
-Path("testraum.yaml").write_text(yaml.safe_dump(
-    {"path": str(TESTSATZ.resolve()), "train": teile[0], "val": teile, "names": dict(enumerate(namen))},
-    allow_unicode=True), encoding="utf-8")       # alle Testraum-Fotos zählen als Test
-
-zeilen = []
-for pt in sorted(ABGABEN.glob("*.pt")):
-    modell = YOLO(str(pt))
-    if list(modell.names.values()) != namen:
-        print(f"⚠️ {pt.name}: Klassen {list(modell.names.values())} passen nicht zu {namen} – übersprungen")
-        continue
-    m = modell.val(data="testraum.yaml", split="val", plots=False, verbose=False).box
-    f1 = 2 * m.mp * m.mr / (m.mp + m.mr) if m.mp + m.mr else 0.0
-    zeile = {"Gruppe": pt.stem, "Precision": m.mp, "Recall": m.mr, "F1": f1, "mAP50": m.map50, "mAP50-95": m.map}
-    for i, k in enumerate(m.ap_class_index):
-        zeile[f"mAP50 {namen[int(k)]}"] = m.ap50[i]
-    zeilen.append(zeile)
-
-tabelle = pd.DataFrame(zeilen).set_index("Gruppe").round(2)
-print(tabelle.to_string())
-tabelle.to_csv("testraum_ergebnisse.csv", sep=";", decimal=",", encoding="utf-8-sig")
-print("💾 gespeichert: testraum_ergebnisse.csv")
-```
-
-Das Skript nimmt **alle** Testraum-Fotos (egal, wie P2 sie aufgeteilt hat) und schreibt eine Tabelle pro Gruppe nach
-`testraum_ergebnisse.csv`, die sich in Excel öffnen lässt. Passt die Klassenliste eines Modells nicht, wird es mit einer
-Meldung übersprungen. Dann hat die Gruppe den Steckbrief anders ausgefüllt als vorgegeben.
-
-!!! note "Precision und Recall in der Tabelle"
-    Sie gelten beim Schwellenwert mit dem besten F1-Wert, so wie in P3. Ob die **selbst gewählte** Schwelle der Gruppe
-    gut ist, siehst du live an der Prüfstation auf dem Marktplatz.
-
-Gib den Gruppen ihre Zeile **vor der Portfolio-Abgabe**. Sie brauchen sie für Teil 6 und das Plakat und erklären auf
-dem Marktplatz den Unterschied zu ihren val-Werten.
-
-### 4 · Marktplatz organisieren
-
-- **Abgaben und Termine:** Die Gruppen geben genau drei Dinge ab: Modell, Portfolio (PDF) und Plakat. Trag im
-  Auftrag unter [Abgaben und Termine](projekt/auftrag.md#abgaben-und-termine) Ort und Termine ein (Word-Datei).
-  Reihenfolge: Modellabgabe → Testraum-Auswertung → Ergebnisse an die Gruppen → Portfolio-Abgabe → Marktplatz mit
-  Plakat. Plane zwischen Modellabgabe und Portfolio-Abgabe einige Tage ein.
-- **Zeitbedarf:** ca. **12 min pro Gruppe** (5 min Vorstellung, 2 min Live-Prüfung, 5 min Fachfragen).
-  Bei 6 Gruppen sind das rund 75 min pro Lehrkraft bzw. Lehrkräfte-Team. Mit zwei Teams halbiert sich die Zeit.
-- **Live-Prüfung:** Lege selbst Teile hin, mindestens einmal einen **unvollständigen** Satz und ein Störobjekt.
-  Achte darauf, ob die Gruppe ein **eigenes Programm** mit Stücklisten-Prüfung zeigt. Nur `yolo predict` oder
-  `yolo solutions` bedeutet laut Auftrag **0 Punkte** für S1–S5 (Bewertungsbogen 3.1–3.5).
-- **Fachfragen:** Jede Person bekommt ein bis zwei Fragen. **Du** wählst, wer antwortet. Am besten eine Frage zum eigenen
-  Projekt (Plakat, Programm) und eine Verständnisfrage. Die Themen kennen die Gruppen aus dem Auftrag.
-- **Notenfeld:** Auf dem Deckblatt des Portfolios trägst du pro Person die Teilnoten ein: Portfolio und Prüfstation
-  (Gruppe), Plakat & Vorstellung (Plakat Gruppe, Vorstellung einzeln), Fachfragen (einzeln) sowie die Gesamtnote aus
-  dem Gesamtprozent.
+- **Raum:** ein großer Raum, alle Gruppen stellen **gleichzeitig** aus. Jede Station braucht einen Tisch, eine Wand
+  oder Stellwand für das A3-Plakat und eine **Steckdose** für den Laptop.
+- **Pro Gruppe höchstens 8 min:** ca. 3 min Vorstellung, 2 min Live-Prüfung, 3 min zwei Fachfragen.
+  Bei 10–12 Gruppen sind das 80–96 min reine Bewertungszeit. Mit Wechseln plane etwa **2 Stunden** ein.
+- **Live-Prüfung:** Pack pro Bauteilsatz vorher **zwei Schälchen**: einen vollständigen und einen unvollständigen
+  Satz, dazu ein Störobjekt. Lass bei der Prüfung einmal speichern (S4). Läuft das Programm nicht innerhalb von 1 min,
+  komm später wieder. Klappt es dann nicht, gibt es für 3.1 bis 3.7 keine Punkte.
+  Nur `yolo predict` oder `yolo solutions` statt eines eigenen Programms bedeutet laut Auftrag **0 Punkte** für S1–S5.
+- **Fachfragen:** zwei Fragen pro Gruppe an zwei verschiedene Personen, die **du** auswählst. Am besten eine Frage zum
+  eigenen Projekt und eine Verständnisfrage. Nachbarstationen hören mit: Stelle benachbarten Gruppen nicht dieselbe Frage.
+- **Wartezeit:** Die meisten Gruppen warten lange. Gib ihnen eine Aufgabe, z. B. einen Rundgang zu zwei anderen
+  Stationen mit je einer schriftlichen Rückmeldung.
+- **Bewerten:** Punkte direkt auf Seite B des Bewertungsbogens eintragen, rechnen erst danach. Die Teilnoten trägst du
+  ins **Notenfeld** auf dem Deckblatt des Portfolios ein. Die Note gilt für die ganze Gruppe. Abweichungen für
+  einzelne Personen begründest du dort.
 
 ## Bewertungsvorschlag
 

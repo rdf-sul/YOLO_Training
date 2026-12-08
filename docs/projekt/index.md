@@ -111,8 +111,8 @@ Die Vorlage enthält die drei Notebooks, die Hilfsdatei `werkzeuge.py` und eine 
 ## Wann ist das Projekt fertig?
 
 !!! info "Projektauftrag „KI-Prüfstation“"
-    Dort ersetzt der [Testraum](auftrag.md#der-testraum) den Abschlusstest. Erfolgskriterium und Zahl der
-    Nachtrainings stehen im Auftrag.
+    Dort kommt zum Abschlusstest der [Praxistest](auftrag.md#der-praxistest) dazu, und mindestens ein Nachtraining
+    ist Pflicht. Ein Beispiel für ein Erfolgskriterium mit Praxistest steht im Auftrag.
 
 Lege **vorher** im Steckbrief (P1) ein **Erfolgskriterium** fest, z. B.:
 
@@ -160,8 +160,8 @@ In einer **2er-Gruppe** übernimmt eine Person Projektleitung und Qualität, die
 ## Was du am Ende abgibst
 
 !!! warning "Ihr bearbeitet den Projektauftrag „KI-Prüfstation“?"
-    Dann gilt **nur** die Tabelle im Auftrag unter [Abgaben und Termine](auftrag.md#abgaben-und-termine):
-    Modell, Portfolio und Plakat. Die Liste unten gilt **nicht** für euch.
+    Dann gilt **nur** der Abschnitt [Abgabe](auftrag.md#abgabe) im Auftrag: Portfolio (PDF), Modell und Programm im
+    Teams-Kanal, dazu das gedruckte Plakat zum Marktplatz. Die Liste unten gilt **nicht** für euch.
 
 Bei einem **freien Projekt** mit eigener Idee legst du am Ende Folgendes vor:
 
